@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quickstart</title>
+<meta name="description" content="">
+<meta name="robots" content="noindex">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<!--
+=====================================================================
+ TEMPLATE T-05 · QUICKSTART  —  Musika RH Studio
+ SEMUA isi & pengaturan ada di blok CONFIG di bawah ini.
+ Cukup edit CONFIG; jangan ubah HTML/CSS/JS di bawahnya.
+ Penanda *kata* pada teks judul = kata dengan sorot warna.
+ Fitur: pesan kilat -> WhatsApp, QR code pesan (bisa dicetak),
+        satu CTA utama, FAQ singkat.
+ Catatan: QR dibuat dengan pustaka qrcodejs 1.0.0 (cdnjs).
+=====================================================================
+-->
+<script>
+const CONFIG={
+  /* ---------- SITUS ---------- */
+  site:{
+    lang:'id',
+    title:'Dapur Kilat — Pesan Cepat via WhatsApp',
+    description:'Pesan camilan dan kue rumahan dalam hitungan detik. Tanpa aplikasi, langsung lewat WhatsApp atau scan QR.',
+    noindex:true,                       // ubah ke false saat dipakai klien
+    fonts:{display:'Space Grotesk',mono:'Space Mono'}   // nama font Google Fonts
+  },
+  /* ---------- TEMA WARNA ---------- */
+  theme:{bg:'#ffd84a',ink:'#111111',card:'#ffffff',action:'#25d366',pop:'#ff5c8a'},
+  /* ---------- BANNER DEMO ---------- */
+  demo:{show:true,text:'Contoh template T-05 · Quickstart — semua konten adalah placeholder',backLabel:'← Kembali ke Katalog',backUrl:'/template.html'},
+  /* ---------- IDENTITAS USAHA ---------- */
+  brand:{name:'Dapur Kilat',glyph:'⚡'},
+  /* ---------- KONTAK ---------- */
+  contact:{
+    phone:'08xx-xxxx-xxxx',
+    whatsapp:'6282111887939',           // format 62xxxxxxxxxx; dipakai untuk semua pesanan & QR
+    hours:'Setiap hari, 08.00 – 20.00',
+    address:'Kota Anda'
+  },
+  /* ---------- TOMBOL NAVBAR ---------- */
+  nav:{cta:{label:'Pesan Sekarang',href:'#pesan'}},
+  /* ---------- HERO ---------- */
+  hero:{
+    label:'Tanpa aplikasi · Tanpa ribet',
+    title:'Pesan cepat, *langsung* sampai.',
+    lead:'Pilih yang kamu mau, ketuk kirim, selesai. Pesananmu masuk lewat WhatsApp dan kami siapkan secepatnya.',
+    sticker:'Cuma 3 langkah!',
+    ticker:['Tanpa aplikasi','Langsung WhatsApp','Cepat diproses','Mudah dipesan']
+  },
+  /* ---------- PESAN KILAT (price: angka rupiah; icon: emoji) ---------- */
+  order:{
+    title:'Pesan kilat',
+    note:'Contoh produk & harga — ganti dengan produk asli Anda.',
+    products:[
+      {name:'Brownies Box',desc:'Isi 9 potong',price:45000,icon:'🍫'},
+      {name:'Risoles Isi 10',desc:'Ragout ayam',price:30000,icon:'🥟'},
+      {name:'Bolu Pandan',desc:'Ukuran 18 cm',price:38000,icon:'🍰'},
+      {name:'Es Kopi Literan',desc:'Kopi susu aren',price:55000,icon:'🧋'}
+    ],
+    greeting:'Halo, saya ingin memesan:',
+    labels:{total:'Total',name:'Nama kamu',namePlaceholder:'Tulis namamu',send:'Pesan via WhatsApp →',hint:'Pilih minimal satu produk',item:'item'},
+    waPrefix:'[Demo Quickstart]'         // kosongkan ('') saat dipakai klien
+  },
+  /* ---------- LANGKAH ---------- */
+  steps:{
+    label:'Cara Pesan',title:'Tiga langkah, *selesai.*',
+    items:[{icon:'👆',title:'Pilih',text:'Ketuk tambah pada produk yang kamu inginkan.'},{icon:'💬',title:'Kirim',text:'Tekan tombol, pesan tersusun otomatis di WhatsApp.'},{icon:'🎉',title:'Terima',text:'Kami konfirmasi dan siapkan pesananmu.'}]
+  },
+  /* ---------- QR CODE ---------- */
+  qr:{
+    label:'Lebih suka scan?',title:'Scan, lalu *pesan.*',
+    text:'Arahkan kamera ponsel ke kode QR ini. WhatsApp akan terbuka dengan pesan siap kirim.',
+    caption:'Scan untuk pesan',
+    message:'Halo, saya ingin memesan.',
+    size:220,
+    labels:{print:'Cetak QR',copy:'Salin link pesan',copied:'Tersalin ✓',unavailable:'QR belum dapat dimuat. Gunakan link pesan di bawah.'}
+  },
+  /* ---------- FAQ ---------- */
+  faq:{
+    label:'Pertanyaan Umum',title:'Biar *tenang* sebelum pesan.',
+    items:[
+      {q:'Apakah perlu mengunduh aplikasi?',a:'Tidak perlu. Pesanan dikirim lewat WhatsApp yang sudah ada di ponselmu.'},
+      {q:'Bagaimana cara pembayarannya?',a:'Tuliskan metode pembayaran yang Anda terima di sini, misalnya transfer atau tunai saat ambil.'},
+      {q:'Berapa lama pesanan diproses?',a:'Tuliskan estimasi waktu proses dan batas pemesanan harian Anda di sini.'},
+      {q:'Apakah bisa diantar?',a:'Tuliskan area dan ketentuan pengantaran Anda di sini.'}
+    ]
+  },
+  /* ---------- AJAKAN AKHIR ---------- */
+  cta:{title:'Lapar? Tinggal *ketuk.*',text:'Pesananmu hanya satu pesan WhatsApp jauhnya.',button:{label:'Pesan Sekarang →',href:'#pesan'}},
+  /* ---------- FOOTER ---------- */
+  footer:{text:'© 2026 Dapur Kilat · Template T-05 oleh Musika RH Studio',labels:{hours:'Jam layanan',whatsapp:'WhatsApp'}}
+};
+</script>
+<style>
+:root{--bg:#ffd84a;--ink:#111;--cd:#fff;--ac:#25d366;--pp:#ff5c8a;--d:'Space Grotesk',system-ui,sans-serif;--m:'Space Mono',ui-monospace,monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.6 var(--d);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}button,input{font-family:inherit}
+::selection{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+[id]{scroll-margin-top:20px}
+.wrap{width:min(1180px,100% - 40px);margin:auto}
+.demo{background:var(--ink);color:#fff;font:400 12px var(--m);text-align:center;padding:9px 14px}.demo a{color:var(--bg);margin-left:10px;text-decoration:underline}
+h1,h2,h3{font-weight:700;letter-spacing:-.035em;line-height:.98}
+h2{font-size:clamp(36px,5.6vw,78px);max-width:14ch}
+em{font-style:normal;background:var(--ink);color:var(--bg);padding:0 .14em;border-radius:.12em;white-space:nowrap}
+.lab{display:inline-block;font:700 12.5px var(--m);letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:var(--bg);padding:7px 14px;border-radius:99px;margin-bottom:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:17px 30px;background:var(--ac);color:var(--ink);font:700 17px var(--d);border:3px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}.btn:active{transform:translate(5px,5px);box-shadow:0 0 0 var(--ink)}
+.btn.w{background:var(--cd)}.btn.k{background:var(--ink);color:var(--bg);box-shadow:6px 6px 0 var(--pp)}.btn.k:hover{box-shadow:8px 8px 0 var(--pp)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:6px 6px 0 var(--ink)}
+.rv{transition:opacity .7s,transform .7s cubic-bezier(.2,.9,.3,1.2)}.js .rv{opacity:0;transform:translateY(40px) rotate(1deg)}.js .rv.in{opacity:1;transform:none}
+.w{display:inline-block}.js .w{opacity:0;transform:translateY(.45em) scale(.9)}.js .in .w{opacity:1;transform:none;transition:opacity .5s,transform .6s cubic-bezier(.2,.9,.3,1.3);transition-delay:calc(var(--w,0)*50ms)}
+/* top */
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0}
+.logo{display:flex;align-items:center;gap:10px;font:700 24px var(--d);letter-spacing:-.03em}.logo i{display:grid;place-items:center;width:42px;height:42px;background:var(--ink);color:var(--bg);border-radius:12px;font-style:normal;font-size:20px;transform:rotate(-6deg)}
+.top .btn{padding:11px 20px;font-size:15px;box-shadow:4px 4px 0 var(--ink);border-radius:12px}
+/* hero */
+.hero{padding:clamp(24px,4vw,56px) 0 clamp(50px,7vw,90px)}
+.hg{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,70px);align-items:center}
+.hero h1{font-size:clamp(52px,8.4vw,128px);line-height:.9;position:relative}
+.lead{font-size:clamp(18px,1.7vw,22px);max-width:40ch;margin:28px 0 34px;font-weight:500}
+.cta{display:flex;gap:16px;flex-wrap:wrap}
+.stk{position:absolute;right:-6px;top:-40px;width:116px;height:116px;border-radius:50%;background:var(--pp);color:#fff;border:3px solid var(--ink);display:grid;place-items:center;text-align:center;font:700 15px/1.15 var(--d);padding:14px;transform:rotate(12deg);animation:bob 2.6s ease-in-out infinite alternate;box-shadow:4px 4px 0 var(--ink)}
+@keyframes bob{to{transform:rotate(-6deg) translateY(-8px)}}
+.oc{background:var(--cd);border:3px solid var(--ink);border-radius:26px;padding:24px;box-shadow:10px 10px 0 var(--ink);transform:rotate(1.2deg);transition:transform .4s}.oc:hover{transform:rotate(0)}
+.oc h2{font-size:30px;margin-bottom:16px;max-width:none;letter-spacing:-.02em}
+.pl{display:grid;gap:10px}
+.pi{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;padding:10px 12px;border:2px solid var(--ink);border-radius:16px;transition:background .25s,transform .25s}.pi.on{background:#fff6c9;transform:scale(1.02)}
+.pi .ic{display:grid;place-items:center;width:52px;height:52px;background:var(--bg);border-radius:12px;font-size:28px;border:2px solid var(--ink)}
+.pi b{display:block;font-size:17px;line-height:1.15}.pi small{font:400 12.5px var(--m);opacity:.75}.pi .pr{display:block;font:700 14px var(--m);margin-top:2px}
+.sp{display:inline-flex;align-items:center;gap:0;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff}.sp button{width:36px;height:38px;border:0;background:none;font-size:20px;font-weight:700;cursor:pointer}.sp button:hover{background:var(--bg)}.sp b{display:grid;place-items:center;width:30px;font:700 16px var(--m)}
+.of{margin-top:18px;padding-top:18px;border-top:3px dashed var(--ink)}
+.tt{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;margin-bottom:12px}.tt span:last-child{font-size:30px;letter-spacing:-.03em}
+.of label{display:block;font:700 12px var(--m);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.of input{width:100%;border:2px solid var(--ink);border-radius:12px;padding:12px 14px;font:500 17px var(--d);background:#fff;margin-bottom:14px}.of input:focus{outline:0;box-shadow:0 0 0 3px var(--pp)}
+.of .btn{width:100%}.hn{font:400 12.5px var(--m);text-align:center;margin-top:10px;min-height:18px}.nt{font:400 12px var(--m);opacity:.7;margin-top:12px;text-align:center}
+/* ticker */
+.tk{background:var(--ink);color:var(--bg);overflow:hidden;padding:14px 0;transform:rotate(-1.2deg);margin:0 -20px}
+.tk div{display:flex;width:max-content;animation:mq 26s linear infinite}.tk span{font:700 clamp(18px,2.4vw,28px) var(--d);text-transform:uppercase;padding-right:30px;white-space:nowrap}.tk span::after{content:"✦";margin-left:30px;color:var(--pp)}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:clamp(64px,9vw,120px) 0}
+/* langkah */
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:46px}
+.sc{background:var(--cd);border:3px solid var(--ink);border-radius:24px;padding:30px;box-shadow:8px 8px 0 var(--ink);transition:transform .3s;position:relative}.sc:nth-child(2){transform:rotate(1.5deg)}.sc:nth-child(3){transform:rotate(-1deg)}.sc:hover{transform:rotate(0) translateY(-6px)}
+.sc b{position:absolute;top:-22px;left:24px;background:var(--pp);color:#fff;border:3px solid var(--ink);border-radius:12px;font:700 20px var(--m);padding:3px 14px}
+.sc .ic{font-size:52px;display:block;margin:6px 0 14px}.sc h3{font-size:32px;margin-bottom:8px;letter-spacing:-.03em}.sc p{font-weight:500}
+/* qr */
+.qs{background:var(--ink);color:#fff}.qs .lab{background:var(--bg);color:var(--ink)}.qs em{background:var(--bg);color:var(--ink)}
+.qg{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,6vw,90px);align-items:center}
+.qg .tx{font-size:19px;max-width:42ch;margin:26px 0 30px;color:#e9e6d9}
+.qb{display:flex;gap:14px;flex-wrap:wrap}.qs .btn{background:var(--bg)}.qs .btn.w{background:#fff}
+.qp{background:var(--cd);color:var(--ink);border:3px solid var(--bg);border-radius:28px;padding:30px;text-align:center;box-shadow:10px 10px 0 var(--pp);transform:rotate(-2deg);max-width:340px;margin:auto;width:100%}
+.qp .lg{font:700 22px var(--d);margin-bottom:14px;display:flex;justify-content:center;align-items:center;gap:8px}
+#qr{display:grid;place-items:center;min-height:220px}#qr img,#qr canvas{max-width:100%;height:auto}
+.qp .cp{font:700 15px var(--m);text-transform:uppercase;margin-top:14px;letter-spacing:.04em}.qp .fl{font:400 12px var(--m);opacity:.6;margin-top:6px;word-break:break-all}
+.qe{font:400 13px var(--m);color:#444}
+/* faq */
+.fq{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,90px);align-items:start}
+details{background:var(--cd);border:3px solid var(--ink);border-radius:18px;margin-bottom:14px;box-shadow:5px 5px 0 var(--ink);transition:box-shadow .2s}
+details[open]{box-shadow:7px 7px 0 var(--pp)}
+summary{list-style:none;cursor:pointer;padding:20px 24px;font:700 19px var(--d);display:flex;justify-content:space-between;gap:16px;align-items:center}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:700 28px/1 var(--m);transition:transform .3s}details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 24px 22px;font-weight:500}
+/* cta + footer */
+.bn{background:var(--pp);color:#fff;text-align:center;border-block:3px solid var(--ink)}.bn h2{margin:0 auto 18px;max-width:14ch}.bn em{background:var(--ink);color:#fff}.bn p{font-size:20px;margin-bottom:30px}
+footer{padding:34px 0 40px;font-size:14.5px}.fb{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}.fm{font:400 13px var(--m)}
+@media(max-width:900px){
+.hg,.qg,.fq{grid-template-columns:1fr}.sg{grid-template-columns:1fr;gap:34px}.oc{transform:none}.stk{width:96px;height:96px;font-size:13px;top:-54px}.hero h1{padding-top:10px}.qp{transform:none}
+}
+@media(max-width:520px){.btn{width:100%}.top .btn{width:auto}.pi{grid-template-columns:44px 1fr auto;gap:10px}.pi .ic{width:44px;height:44px;font-size:24px}}
+@media print{body *{visibility:hidden}.qp,.qp *{visibility:visible}.qp{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:none;border-color:#000;width:380px;max-width:none}.demo{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv,.js .w{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<noscript><p style="padding:40px;text-align:center">Aktifkan JavaScript untuk melihat halaman ini.</p></noscript>
+<div class="demo" id="demo" hidden></div>
+<div class="wrap"><div class="top"><a href="#" class="logo" id="logo"></a><a class="btn" id="n-c" href="#pesan"></a></div></div>
+<main>
+<section class="hero" style="padding-top:clamp(24px,4vw,56px)"><div class="wrap hg">
+<div><p class="lab rv" id="h-l"></p><div style="position:relative"><h1 class="rv" id="h-t"></h1><div class="stk" id="h-s" aria-hidden="true"></div></div><p class="lead rv" id="h-x"></p>
+<div class="cta rv"><a class="btn" href="#pesan" id="h-b"></a></div></div>
+<div class="oc rv" id="pesan"><h2 id="o-t"></h2><div class="pl" id="pl"></div>
+<form class="of" id="of"><div class="tt"><span id="o-tl"></span><span id="tot">Rp 0</span></div><label for="nm" id="o-nl"></label><input id="nm" required autocomplete="name"><button class="btn" type="submit" id="o-s" disabled></button><p class="hn" id="hn" aria-live="polite"></p></form>
+<p class="nt" id="o-n"></p></div></div></section>
+<div class="tk" aria-hidden="true"><div id="tk"></div></div>
+<section id="cara"><div class="wrap"><div class="rv"><p class="lab" id="s-l"></p><h2 id="s-t"></h2></div><div class="sg rv" id="sg"></div></div></section>
+<section class="qs" id="qr-s"><div class="wrap qg"><div class="rv"><p class="lab" id="q-l"></p><h2 id="q-t"></h2><p class="tx" id="q-x"></p><div class="qb" id="q-b"></div></div>
+<div class="qp rv"><div class="lg" id="q-lg"></div><div id="qr"></div><div class="cp" id="q-c"></div><div class="fl" id="q-f"></div></div></div></section>
+<section id="faq"><div class="wrap fq"><div class="rv"><p class="lab" id="f-l"></p><h2 id="f-t"></h2></div><div class="rv" id="f-i"></div></div></section>
+<section class="bn"><div class="wrap rv"><h2 id="c-t"></h2><p id="c-x"></p><a class="btn k" id="c-b" href="#pesan"></a></div></section>
+</main>
+<footer><div class="wrap fb"><a href="#" class="logo" id="flogo"></a><span class="fm" id="f-m"></span><span id="ftext"></span></div></footer>
+
+<script>
+(function(){
+var C=CONFIG,$=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
+var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var em=function(t){return esc(t).replace(/\*(.+?)\*/g,'<em>$1</em>')};
+var set=function(id,h){$('#'+id).innerHTML=h};
+var rp=function(n){return'Rp '+n.toLocaleString('id-ID')};
+/* situs, tema, font */
+document.documentElement.lang=C.site.lang;document.title=C.site.title;$('meta[name=description]').content=C.site.description;
+if(!C.site.noindex)$('meta[name=robots]').remove();
+var T=C.theme,rt=document.documentElement.style;[['bg','bg'],['ink','ink'],['cd','card'],['ac','action'],['pp','pop']].forEach(function(p){rt.setProperty('--'+p[0],T[p[1]])});
+var F=C.site.fonts;rt.setProperty('--d',"'"+F.display+"',system-ui,sans-serif");rt.setProperty('--m',"'"+F.mono+"',ui-monospace,monospace");
+var lk=document.createElement('link');lk.rel='stylesheet';lk.href='https://fonts.googleapis.com/css2?family='+F.display.replace(/ /g,'+')+':wght@500;700&family='+F.mono.replace(/ /g,'+')+':wght@400;700&display=swap';document.head.appendChild(lk);
+if(C.demo.show){var d=$('#demo');d.hidden=false;d.innerHTML=esc(C.demo.text)+' <a href="'+esc(C.demo.backUrl)+'">'+esc(C.demo.backLabel)+'</a>'}
+/* logo, nav, footer */
+var lg='<i>'+esc(C.brand.glyph)+'</i>'+esc(C.brand.name),CT=C.contact,FL=C.footer.labels;set('logo',lg);set('flogo',lg);set('ftext',esc(C.footer.text));
+set('f-m',esc(FL.hours)+': '+esc(CT.hours)+' · '+esc(FL.whatsapp)+': '+esc(CT.phone));
+var nc=$('#n-c');nc.textContent=C.nav.cta.label;nc.href=C.nav.cta.href;
+/* hero */
+var H=C.hero;set('h-l',esc(H.label));set('h-t',em(H.title));set('h-x',esc(H.lead));set('h-s',esc(H.sticker));$('#h-b').textContent=C.cta.button.label;
+var tk=H.ticker.map(function(x){return'<span>'+esc(x)+'</span>'}).join('');set('tk',tk+tk+tk+tk);
+/* pesan kilat */
+var O=C.order,OL=O.labels,q={};
+set('o-t',esc(O.title));set('o-n',esc(O.note));set('o-tl',esc(OL.total));set('o-nl',esc(OL.name));$('#nm').placeholder=OL.namePlaceholder;$('#o-s').textContent=OL.send;
+set('pl',O.products.map(function(x,i){return'<div class="pi" data-i="'+i+'"><span class="ic" aria-hidden="true">'+esc(x.icon)+'</span><div><b>'+esc(x.name)+'</b><small>'+esc(x.desc)+'</small><span class="pr">'+rp(x.price)+'</span></div><div class="sp"><button type="button" data-d="-1" aria-label="Kurangi '+esc(x.name)+'">−</button><b>0</b><button type="button" data-d="1" aria-label="Tambah '+esc(x.name)+'">+</button></div></div>'}).join(''));
+var shown=0;function sum(){var n=0,t=0;Object.keys(q).forEach(function(i){n+=q[i];t+=q[i]*O.products[i].price});return[n,t]}
+function tw(to){var from=shown,st=null,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;if(rm){shown=to;$('#tot').textContent=rp(to);return}(function f(ts){st=st||ts;var p=Math.min((ts-st)/350,1);shown=Math.round(from+(to-from)*p);$('#tot').textContent=rp(shown);if(p<1)requestAnimationFrame(f)})(performance.now())}
+$('#pl').addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(!b)return;var row=b.closest('.pi'),i=row.dataset.i;q[i]=Math.max(0,(q[i]||0)+ +b.dataset.d);if(!q[i])delete q[i];
+$('.sp b',row).textContent=q[i]||0;row.classList.toggle('on',!!q[i]);var s=sum();tw(s[1]);$('#o-s').disabled=!s[0];set('hn',s[0]?'':esc(OL.hint))});
+set('hn',esc(OL.hint));
+$('#of').addEventListener('submit',function(e){e.preventDefault();var s=sum();if(!s[0])return;
+var m=(O.waPrefix?O.waPrefix+' ':'')+O.greeting+'\n\n'+Object.keys(q).map(function(i){var x=O.products[i];return'• '+q[i]+'x '+x.name+' ('+rp(x.price*q[i])+')'}).join('\n')+'\n\n'+OL.total+': '+rp(s[1])+'\n'+OL.name+': '+$('#nm').value;
+window.open('https://wa.me/'+CT.whatsapp+'?text='+encodeURIComponent(m),'_blank')});
+/* langkah */
+var S=C.steps;set('s-l',esc(S.label));set('s-t',em(S.title));
+set('sg',S.items.map(function(x,i){return'<div class="sc"><b>'+(i+1)+'</b><span class="ic" aria-hidden="true">'+esc(x.icon)+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p></div>'}).join(''));
+/* QR */
+var Q=C.qr,QL=Q.labels,link='https://wa.me/'+CT.whatsapp+'?text='+encodeURIComponent((O.waPrefix?O.waPrefix+' ':'')+Q.message);
+set('q-l',esc(Q.label));set('q-t',em(Q.title));set('q-x',esc(Q.text));set('q-lg',lg);set('q-c',esc(Q.caption));set('q-f','wa.me/'+esc(CT.whatsapp));
+set('q-b','<button class="btn w" id="q-p" type="button">'+esc(QL.print)+'</button><button class="btn" id="q-y" type="button">'+esc(QL.copy)+'</button>');
+$('#q-p').addEventListener('click',function(){print()});
+$('#q-y').addEventListener('click',function(){var b=this,t=b.textContent;(navigator.clipboard?navigator.clipboard.writeText(link):Promise.reject()).then(function(){b.textContent=QL.copied;setTimeout(function(){b.textContent=t},2000)},function(){prompt('Link:',link)})});
+function mkqr(){var el=$('#qr');if(window.QRCode){el.innerHTML='';new QRCode(el,{text:link,width:Q.size,height:Q.size,colorDark:T.ink,colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}else{el.innerHTML='<p class="qe">'+esc(QL.unavailable)+'</p>'}}
+if(document.readyState=='complete')mkqr();else addEventListener('load',mkqr);
+/* faq */
+var FQ=C.faq;set('f-l',esc(FQ.label));set('f-t',em(FQ.title));set('f-i',FQ.items.map(function(x,i){return'<details'+(i==0?' open':'')+'><summary>'+esc(x.q)+'</summary><p>'+esc(x.a)+'</p></details>'}).join(''));
+/* ajakan akhir */
+set('c-t',em(C.cta.title));set('c-x',esc(C.cta.text));var cb=$('#c-b');cb.textContent=C.cta.button.label;cb.href=C.cta.button.href;
+/* judul per kata + reveal */
+$$('h1,h2').forEach(function(h){var k=0;(function sp(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType==3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;if(/^\s+$/.test(t))f.appendChild(document.createTextNode(t));else{var x=document.createElement('span');x.className='w';x.style.setProperty('--w',k++);x.textContent=t;f.appendChild(x)}});n.replaceChild(f,c)}else if(c.nodeType==1)sp(c)})})(h)});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+$$('.rv').forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>

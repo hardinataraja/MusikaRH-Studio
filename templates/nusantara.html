@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nusantara Trip</title>
+<meta name="description" content="">
+<meta name="robots" content="noindex">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!--
+=====================================================================
+ TEMPLATE T-10 · NUSANTARA TRIP  —  Musika RH Studio
+ SEMUA isi & pengaturan ada di blok CONFIG di bawah ini.
+ Cukup edit CONFIG; jangan ubah HTML/CSS/JS di bawahnya.
+ Penanda *kata* pada teks judul = kata beraksen warna.
+ Fitur: grid paket open trip, tampilan Kartu/Jadwal, filter + cari +
+        urutkan, kuota slot per tanggal, booking & daftar tunggu -> WhatsApp.
+ KUOTA LANGSUNG (opsional): isi slots.endpoint dengan URL JSON
+ {"id-trip|YYYY-MM-DD": jumlah_terisi}. Kosongkan bila tidak dipakai.
+ Tanggal yang sudah lewat otomatis disembunyikan.
+ Nama trip & jumlah kuota di bawah adalah placeholder.
+=====================================================================
+-->
+<script>
+const CONFIG={
+  /* ---------- SITUS ---------- */
+  site:{
+    lang:'id',
+    title:'Nusantara Trip — Open Trip Bareng Teman Baru',
+    description:'Open trip dengan jadwal jelas dan kuota terbatas. Pilih tanggal, cek slot, dan daftar lewat WhatsApp.',
+    noindex:true,                       // ubah ke false saat dipakai klien
+    fonts:{display:'Barlow Condensed',body:'Barlow'}   // nama font Google Fonts
+  },
+  /* ---------- TEMA WARNA ---------- */
+  theme:{bg:'#ece9dc',ink:'#1f2a1c',accent:'#1d6fd6',accent2:'#ffd23f',card:'#faf8f0',muted:'#68705f',line:'#d3cfbc'},
+  /* ---------- BANNER DEMO ---------- */
+  demo:{show:true,text:'Contoh template T-10 · Nusantara Trip — semua konten adalah placeholder',backLabel:'← Kembali ke Katalog',backUrl:'/template.html'},
+  /* ---------- IDENTITAS USAHA ---------- */
+  brand:{name:'Nusantara Trip',glyph:'▲'},
+  /* ---------- KONTAK ---------- */
+  contact:{phone:'08xx-xxxx-xxxx',whatsapp:'6282111887939',email:'trip@contoh.co.id',address:'Jl. Contoh Petualang No. 9, Kota Anda',hours:'Setiap hari, 08.00 – 20.00'},
+  /* ---------- NAVIGASI ---------- */
+  nav:{links:[{label:'Paket',href:'#paket'},{label:'Cara Daftar',href:'#cara'}],cta:{label:'Tanya Jadwal',message:'Halo, saya ingin menanyakan jadwal open trip.'}},
+  /* ---------- HERO ---------- */
+  hero:{
+    label:'Open trip · Jadwal jelas · Kuota terbatas',
+    title:'Berangkat bareng, *pulang* bawa cerita.',
+    lead:'Pilih paket, cek tanggal dan sisa slot, lalu daftar dalam hitungan menit. Tidak perlu mengatur sendiri.',
+    primary:{label:'Lihat Paket →',href:'#paket'},
+    statLabels:{trips:'Paket',departures:'Jadwal',slots:'Slot tersisa'}
+  },
+  /* ---------- FILTER & LABEL ---------- */
+  filters:{
+    searchPlaceholder:'Cari paket atau destinasi…',all:'Semua',monthLabel:'Bulan',monthAll:'Semua bulan',sortLabel:'Urutkan',
+    sorts:[{key:'soon',label:'Keberangkatan terdekat'},{key:'price-asc',label:'Harga terendah'},{key:'price-desc',label:'Harga tertinggi'},{key:'slots',label:'Slot terbanyak'}],
+    availLabel:'Hanya yang masih ada slot',viewGrid:'Kartu',viewList:'Jadwal',countLabel:'paket',empty:'Tidak ada paket yang cocok dengan filter ini.',reset:'Atur ulang'
+  },
+  labels:{
+    perPerson:'/ orang',from:'Mulai',left:'Sisa',full:'Penuh',slots:'slot',join:'Gabung Trip',waitlist:'Daftar Tunggu',soon:'Jadwal segera hadir',more:'Detail',
+    difficulty:{easy:'Mudah',medium:'Sedang',hard:'Menantang'},
+    info:{meeting:'Titik kumpul',includes:'Sudah termasuk',highlights:'Sorotan'}
+  },
+  /* ---------- PAKET TRIP (price: per orang, rupiah; difficulty: easy|medium|hard; departures: tanggal ISO, quota, taken) ---------- */
+  trips:[
+    {id:'awan',name:'Sunrise Dataran Awan',category:'Gunung',difficulty:'medium',duration:'2 hari 1 malam',price:650000,icon:'⛰️',image:'',tagline:'Fajar di atas lautan awan.',
+     meeting:'Titik kumpul Kota Anda, 05.00',includes:['Transportasi lokal','Penginapan 1 malam','Pemandu','Makan sesuai itinerary'],highlights:['Menunggu fajar di puncak bukit','Jalur ringan cocok pemula','Foto bersama rombongan'],
+     departures:[{date:'2027-01-16',quota:12,taken:7},{date:'2027-02-06',quota:12,taken:2},{date:'2027-03-13',quota:12,taken:12}]},
+    {id:'senja',name:'Island Hopping Senja',category:'Pantai',difficulty:'easy',duration:'3 hari 2 malam',price:1450000,icon:'🏝️',image:'',tagline:'Tiga pulau, satu perjalanan santai.',
+     meeting:'Pelabuhan Contoh, 07.00',includes:['Kapal antar pulau','Penginapan 2 malam','Pemandu','Alat snorkeling'],highlights:['Berperahu ke tiga pulau','Snorkeling di titik terbaik','Menikmati matahari terbenam'],
+     departures:[{date:'2027-01-23',quota:14,taken:10},{date:'2027-02-20',quota:14,taken:4},{date:'2027-03-20',quota:14,taken:0}]},
+    {id:'kota',name:'Jelajah Kota Lama',category:'Budaya',difficulty:'easy',duration:'1 hari',price:350000,icon:'🏛️',image:'',tagline:'Berjalan kaki menyusuri cerita.',
+     meeting:'Alun-alun Kota Lama, 08.00',includes:['Pemandu sejarah','Makan siang','Tiket museum'],highlights:['Rute jalan kaki ringan','Mencicipi kuliner lokal','Cocok untuk keluarga'],
+     departures:[{date:'2027-01-10',quota:20,taken:9},{date:'2027-02-14',quota:20,taken:20},{date:'2027-02-28',quota:20,taken:3}]},
+    {id:'puncak',name:'Pendakian Puncak Contoh',category:'Gunung',difficulty:'hard',duration:'3 hari 2 malam',price:1100000,icon:'🥾',image:'',tagline:'Untuk yang siap menantang diri.',
+     meeting:'Basecamp Contoh, 06.00',includes:['Pemandu pendakian','Tenda & logistik','Makan selama pendakian','Porter bersama'],highlights:['Pendakian terpandu','Kamp di punggungan','Sunrise dari puncak'],
+     departures:[{date:'2027-02-12',quota:10,taken:8},{date:'2027-03-26',quota:10,taken:1}]},
+    {id:'teluk',name:'Snorkeling Teluk Contoh',category:'Pantai',difficulty:'easy',duration:'2 hari 1 malam',price:980000,icon:'🐠',image:'',tagline:'Air jernih, terumbu warna-warni.',
+     meeting:'Dermaga Contoh, 07.30',includes:['Perahu','Alat snorkeling','Penginapan 1 malam','Pemandu'],highlights:['Tiga titik snorkeling','Kelas singkat untuk pemula','Barbekyu malam hari'],
+     departures:[{date:'2027-01-30',quota:12,taken:11},{date:'2027-03-06',quota:12,taken:5}]},
+    {id:'desa',name:'Desa Wisata Contoh',category:'Budaya',difficulty:'easy',duration:'2 hari 1 malam',price:720000,icon:'🌾',image:'',tagline:'Menginap dan belajar bersama warga.',
+     meeting:'Terminal Contoh, 07.00',includes:['Homestay','Makan bersama warga','Kelas kerajinan','Pemandu'],highlights:['Tinggal di rumah warga','Kelas membuat kerajinan','Jalan pagi di persawahan'],
+     departures:[{date:'2027-02-27',quota:16,taken:6},{date:'2027-03-27',quota:16,taken:0}]}
+  ],
+  /* ---------- BOOKING ---------- */
+  booking:{
+    title:'Daftar Trip',maxPerBooking:6,
+    labels:{date:'Tanggal keberangkatan',guests:'Jumlah peserta',guestUnit:'orang',name:'Nama',phone:'Nomor WhatsApp',note:'Catatan (opsional)',total:'Total',send:'Kirim Pendaftaran →',sendWait:'Kirim Daftar Tunggu →',close:'Tutup',fullNote:'Tanggal ini penuh — kami catat di daftar tunggu.'},
+    greeting:'Halo, saya ingin mendaftar open trip:',waitGreeting:'Halo, saya ingin masuk daftar tunggu open trip:',waPrefix:'[Demo Nusantara]'
+  },
+  /* ---------- KUOTA LANGSUNG (opsional) ---------- */
+  slots:{endpoint:'',pollMs:20000},
+  /* ---------- CARA DAFTAR ---------- */
+  how:{label:'Cara Daftar',title:'Tiga langkah *mudah.*',steps:[{icon:'🔎',title:'Pilih paket',text:'Saring dan bandingkan paket sesuai selera.'},{icon:'📅',title:'Cek tanggal & slot',text:'Pilih tanggal, lihat sisa slot langsung.'},{icon:'💬',title:'Daftar via WhatsApp',text:'Kirim pendaftaran, admin akan mengonfirmasi.'}]},
+  /* ---------- FOOTER ---------- */
+  footer:{text:'© 2026 Nusantara Trip · Template T-10 oleh Musika RH Studio',labels:{address:'Alamat',hours:'Jam layanan',contact:'Kontak'}}
+};
+</script>
+<style>
+:root{--bg:#ece9dc;--ink:#1f2a1c;--ac:#1d6fd6;--a2:#ffd23f;--cd:#faf8f0;--mu:#68705f;--ln:#d3cfbc;--d:'Barlow Condensed',system-ui,sans-serif;--b:'Barlow',system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--b);-webkit-font-smoothing:antialiased;overflow-x:hidden;background-image:repeating-radial-gradient(circle at 12% 18%,transparent 0 26px,#1f2a1c0d 26px 27px),repeating-radial-gradient(circle at 88% 70%,transparent 0 34px,#1f2a1c0b 34px 35px);background-attachment:fixed}
+a{color:inherit;text-decoration:none}ul{list-style:none}img{max-width:100%;display:block}button,input,select,textarea{font-family:inherit}
+::selection{background:var(--a2);color:var(--ink)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+[id]{scroll-margin-top:88px}
+.wrap{width:min(1240px,100% - 44px);margin:auto}
+.demo{background:var(--ink);color:#d7dcc9;font-size:12.5px;text-align:center;padding:9px 16px}.demo a{color:var(--a2);margin-left:10px;text-decoration:underline}
+h1,h2,h3{font-family:var(--d);font-weight:700;text-transform:uppercase;letter-spacing:.005em;line-height:.95}
+h1{font-size:clamp(52px,9vw,128px)}h2{font-size:clamp(38px,5.4vw,72px);max-width:14ch}
+em{font-style:normal;background:var(--a2);color:var(--ink);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lab{display:inline-flex;align-items:center;gap:10px;font:700 14px var(--d);letter-spacing:.16em;text-transform:uppercase;margin-bottom:16px}.lab::before{content:"▲";color:var(--ac);font-size:11px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;background:var(--ink);color:#fff;font:700 18px var(--d);letter-spacing:.06em;text-transform:uppercase;border:2px solid var(--ink);border-radius:6px;cursor:pointer;transition:transform .2s,background .2s,color .2s,box-shadow .2s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ac);background:var(--ink)}.btn.a{background:var(--ac);border-color:var(--ac)}.btn.a:hover{box-shadow:4px 4px 0 var(--ink)}.btn.o{background:transparent;color:var(--ink)}.btn.o:hover{background:var(--a2);box-shadow:4px 4px 0 var(--ink)}.btn.s{padding:9px 18px;font-size:16px}.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.rv{transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}.js .rv{opacity:0;transform:translateY(30px)}.js .rv.in{opacity:1;transform:none}
+.w{display:inline-block}.js .w{opacity:0;transform:translateY(.4em)}.js .in .w{opacity:1;transform:none;transition:opacity .55s,transform .65s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--w,0)*38ms)}
+header{position:sticky;top:0;z-index:40;background:#ece9dcf2;backdrop-filter:blur(10px);border-bottom:2px solid var(--ink)}
+nav{width:min(1240px,100% - 44px);margin:auto;height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font:700 27px var(--d);text-transform:uppercase;letter-spacing:.02em}.logo i{font-style:normal;color:var(--ac);font-size:20px}
+.nl{display:flex;align-items:center;gap:30px;font:700 17px var(--d);text-transform:uppercase;letter-spacing:.08em}.nl a:not(.btn):hover{color:var(--ac)}.nl .btn{padding:9px 20px;font-size:16px}
+.nt{display:none;background:none;border:2px solid var(--ink);width:44px;height:44px;border-radius:6px;font-size:17px;cursor:pointer;color:var(--ink)}
+/* hero */
+.hero{padding:clamp(40px,6vw,86px) 0 clamp(30px,4vw,50px)}
+.hg{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(24px,5vw,70px);align-items:end}
+.lead{font-size:clamp(18px,1.6vw,21px);max-width:42ch;margin:22px 0 28px;color:#3b4636}
+.sts{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--ink);background:var(--cd);box-shadow:6px 6px 0 var(--ink)}.sts div{padding:20px 18px;border-right:2px solid var(--ink)}.sts div:last-child{border:0}.sts b{display:block;font:700 clamp(40px,5vw,64px)/1 var(--d)}.sts small{font:600 12.5px var(--b);letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+/* paket */
+.pk{padding:clamp(20px,3vw,40px) 0 clamp(60px,8vw,110px)}
+.fb{position:sticky;top:68px;z-index:20;background:#ece9dcf5;border-block:2px solid var(--ink);padding:14px 0;margin-bottom:28px}.fb .wrap{display:grid;gap:12px}
+.fr{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sr input,.fr select{background:var(--cd);border:2px solid var(--ink);border-radius:6px;padding:10px 14px;font:600 15.5px var(--b);color:var(--ink)}.sr{flex:1 1 240px}.sr input{width:100%}.sr input:focus,.fr select:focus{outline:3px solid var(--a2)}
+.ch{padding:8px 18px;border:2px solid var(--ink);border-radius:99px;background:none;color:var(--ink);font:700 16px var(--d);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:.2s}.ch:hover{background:var(--a2)}.ch[aria-pressed=true]{background:var(--ink);color:#fff}
+.tg{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;cursor:pointer}.tg input{width:18px;height:18px;accent-color:var(--ac)}
+.vs{margin-left:auto;display:inline-flex;border:2px solid var(--ink);border-radius:6px;overflow:hidden}.vs button{padding:8px 16px;border:0;background:none;font:700 16px var(--d);text-transform:uppercase;letter-spacing:.06em;cursor:pointer;color:var(--ink)}.vs button+button{border-left:2px solid var(--ink)}.vs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.ct{font:600 14px var(--b);letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+.gd{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tc{background:var(--cd);border:2px solid var(--ink);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;animation:pop .5s backwards;animation-delay:calc(var(--i,0)*70ms);transition:transform .25s,box-shadow .25s}.tc:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--ink)}
+@keyframes pop{from{opacity:0;transform:translateY(26px)}}
+.tv{position:relative;aspect-ratio:16/9;background:linear-gradient(140deg,hsl(var(--h) 45% 62%),hsl(var(--h) 50% 38%));display:grid;place-items:center;font-size:76px;overflow:hidden;border-bottom:2px solid var(--ink)}.tv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}.tc:hover .tv img{transform:scale(1.06)}.tv .e{transition:transform .4s}.tc:hover .tv .e{transform:scale(1.15) rotate(-6deg)}
+.df,.du{position:absolute;top:12px;font:700 14px var(--d);letter-spacing:.1em;text-transform:uppercase;padding:3px 12px;border:2px solid var(--ink);border-radius:99px;background:var(--cd)}.df{left:12px}.du{right:12px}.df.medium{background:var(--a2)}.df.hard{background:#ff7a59}.df.easy{background:#b9e4a0}
+.tb{padding:18px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}.tb small{font:700 13px var(--d);letter-spacing:.14em;text-transform:uppercase;color:var(--ac)}.tb h3{font-size:32px}.tb .tl{color:var(--mu);font-size:15.5px}
+.dts{display:flex;gap:7px;flex-wrap:wrap}.dt{padding:6px 12px;border:2px solid var(--ink);border-radius:8px;background:none;font:700 15px var(--d);letter-spacing:.04em;text-transform:uppercase;cursor:pointer;color:var(--ink);line-height:1.1;transition:.2s}.dt:hover{background:var(--a2)}.dt[aria-pressed=true]{background:var(--ink);color:#fff}.dt.fu{text-decoration:line-through;opacity:.7}.dt.fu[aria-pressed=true]{opacity:1}
+.qb .bar{height:12px;border:2px solid var(--ink);border-radius:99px;overflow:hidden;background:var(--cd)}.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .6s cubic-bezier(.2,.7,.2,1)}.bar.lo i{background:#ff7a59}.bar.fu i{background:var(--ink)}
+.qt{display:flex;justify-content:space-between;margin-top:6px;font:600 13.5px var(--b);color:var(--mu)}.qt b{color:var(--ink)}
+.tf{margin-top:auto;padding-top:6px;display:flex;justify-content:space-between;align-items:end;gap:10px}.tf small{display:block;color:var(--mu);font-size:12px;letter-spacing:.14em}.tf b{font:700 32px/1 var(--d)}.tf b span{font:600 14px var(--b);color:var(--mu);margin-left:4px;text-transform:none;letter-spacing:0}
+.tn{font-size:14px;color:var(--mu)}
+/* jadwal */
+.ls{border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:var(--cd)}.lm{background:var(--ink);color:#fff;padding:10px 20px;font:700 22px var(--d);text-transform:uppercase;letter-spacing:.08em}
+.lr{display:grid;grid-template-columns:90px 1fr 190px 150px auto;gap:18px;align-items:center;padding:16px 20px;border-bottom:2px solid var(--ln);animation:pop .45s backwards;animation-delay:calc(var(--i,0)*35ms);transition:background .2s}.lr:hover{background:#ffd23f33}
+.ld{text-align:center;line-height:1}.ld b{display:block;font:700 44px var(--d)}.ld small{font:700 14px var(--d);letter-spacing:.1em;text-transform:uppercase;color:var(--ac)}
+.lr h3{font-size:26px}.lr .m{font-size:14px;color:var(--mu)}.lr .pp{font:700 24px var(--d)}
+.em{text-align:center;color:var(--mu);padding:60px 0;display:none}.em.on{display:block}
+/* cara */
+.hw{background:var(--ink);color:#fff;padding:clamp(60px,8vw,110px) 0}.hw .lab::before{color:var(--a2)}.hw em{background:var(--a2)}.hw h2{margin-bottom:44px}
+.hg2{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.hs{border:2px solid #ffffff55;border-radius:10px;padding:28px;transition:transform .25s,background .25s}.hs:hover{background:#ffffff12;transform:translateY(-6px)}.hs .ic{font-size:40px;display:block;margin-bottom:14px}.hs h3{font-size:34px;margin-bottom:8px}.hs p{color:#c8cfba}
+/* dialog */
+dialog{border:2px solid var(--ink);border-radius:12px;margin:auto;width:min(960px,calc(100% - 24px));max-height:calc(100vh - 24px);overflow:auto;background:var(--bg);color:var(--ink);padding:0;animation:zi .4s cubic-bezier(.2,.7,.2,1)}dialog::backdrop{background:#1f2a1ccc}@keyframes zi{from{opacity:0;transform:scale(.95) translateY(14px)}}
+.dg{display:grid;grid-template-columns:1fr 1fr}.di{background:var(--cd);border-right:2px solid var(--ink)}.dv{aspect-ratio:16/9;display:grid;place-items:center;font-size:90px;background:linear-gradient(140deg,hsl(var(--h) 45% 62%),hsl(var(--h) 50% 38%));border-bottom:2px solid var(--ink);position:relative;overflow:hidden}.dv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dx{padding:24px}.dx h2{font-size:46px;margin:4px 0 8px}.dx>p{color:var(--mu);margin-bottom:16px}.dx h4{font:700 15px var(--d);letter-spacing:.14em;text-transform:uppercase;color:var(--ac);margin:16px 0 6px}.dx li{padding:3px 0 3px 22px;position:relative;font-size:15.5px}.dx li::before{content:"▲";position:absolute;left:0;top:7px;font-size:9px;color:var(--ac)}
+.df2{padding:24px;position:relative}.df2 .x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:6px;border:2px solid var(--ink);background:none;font-size:16px;cursor:pointer}.df2 h3{font-size:36px;margin-bottom:16px}
+.f{margin-bottom:14px}.f label,.f>b{display:block;font:700 14px var(--d);letter-spacing:.14em;text-transform:uppercase;margin-bottom:5px}.f input,.f select,.f textarea{width:100%;background:var(--cd);border:2px solid var(--ink);border-radius:6px;padding:11px 14px;font:500 16px var(--b);color:var(--ink)}.f input:focus,.f select:focus,.f textarea:focus{outline:3px solid var(--a2)}.f textarea{min-height:60px;resize:vertical}
+.gs{display:inline-flex;align-items:center;border:2px solid var(--ink);border-radius:6px;background:var(--cd)}.gs button{width:42px;height:42px;border:0;background:none;font-size:22px;cursor:pointer;color:var(--ink)}.gs button:hover{background:var(--a2)}.gs b{min-width:110px;text-align:center}
+.fn{background:#ff7a5933;border:2px dashed #ff7a59;border-radius:8px;padding:8px 12px;font-size:14px;margin-bottom:14px}
+.tt{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 14px;font:700 18px var(--d);text-transform:uppercase;letter-spacing:.08em}.tt b{font-size:38px}.df2 .btn{width:100%}
+footer{background:var(--ink);color:#c8cfba;padding:44px 0 34px;font-size:14.5px}.fg{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px}.fg .logo{color:#fff;margin-bottom:10px}.fg b{display:block;font:700 15px var(--d);letter-spacing:.16em;text-transform:uppercase;color:var(--a2);margin-bottom:6px}.fg a:hover{color:#fff}.ft2{margin-top:26px;padding-top:18px;border-top:1px solid #ffffff22;font-size:13px}
+@media(max-width:1000px){.gd{grid-template-columns:1fr 1fr}.lr{grid-template-columns:70px 1fr 150px;grid-template-areas:"d n b" "d q a"}.lr .ld{grid-area:d}.lr .ln{grid-area:n}.lr .lq{grid-area:q}.lr .lp{grid-area:b;text-align:right}.lr .la{grid-area:a;justify-self:end}}
+@media(max-width:900px){
+.nl{position:absolute;top:68px;left:0;right:0;background:var(--bg);flex-direction:column;align-items:stretch;gap:0;padding:6px 22px 22px;border-bottom:2px solid var(--ink);display:none}.nl.open{display:flex}.nl a:not(.btn){padding:14px 0;border-bottom:1px solid var(--ln)}.nl .btn{margin-top:16px}.nt{display:block}
+.hg,.hg2,.fg,.dg{grid-template-columns:1fr}.di{border-right:0;border-bottom:2px solid var(--ink)}.fb{top:68px}
+}
+@media(max-width:620px){.gd{grid-template-columns:1fr}.btn{width:100%}.tf .btn{width:auto}.vs{margin-left:0}.lr{grid-template-columns:60px 1fr;grid-template-areas:"d n" "d q" "b a";gap:8px 14px}.lr .lp{text-align:left}.lr .la{justify-self:stretch}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv,.js .w{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<noscript><p style="padding:40px;text-align:center">Aktifkan JavaScript untuk melihat halaman ini.</p></noscript>
+<div class="demo" id="demo" hidden></div>
+<header><nav aria-label="Navigasi utama"><a href="#" class="logo" id="logo"></a><div class="nl" id="nl"></div><button class="nt" id="nt" aria-label="Menu" aria-expanded="false" aria-controls="nl">☰</button></nav></header>
+<main>
+<section class="hero"><div class="wrap hg"><div class="rv"><p class="lab" id="h-l"></p><h1 id="h-t"></h1><p class="lead" id="h-x"></p><a class="btn a" id="h-b" href="#paket"></a></div><div class="sts rv" id="sts"></div></div></section>
+<section class="pk" id="paket">
+<div class="fb"><div class="wrap"><div class="fr"><div class="sr"><input id="q" type="search"></div><label><span class="sro" style="position:absolute;left:-9999px" id="l-m"></span><select id="mo"></select></label><label><span style="position:absolute;left:-9999px" id="l-s"></span><select id="so"></select></label><label class="tg"><input type="checkbox" id="av"><span id="l-a"></span></label></div>
+<div class="fr"><div class="fr" id="cats" role="group" aria-label="Kategori"></div><span class="ct" id="cn" aria-live="polite"></span><div class="vs" id="vs" role="group" aria-label="Tampilan"></div></div></div></div>
+<div class="wrap"><div class="gd" id="gd"></div><div class="ls" id="ls" hidden></div><p class="em" id="em"></p></div></section>
+<section class="hw" id="cara"><div class="wrap"><p class="lab rv" id="w-l"></p><h2 class="rv" id="w-t"></h2><div class="hg2 rv" id="hw"></div></div></section>
+</main>
+<footer><div class="wrap"><div class="fg"><div><a href="#" class="logo" id="flogo"></a><p id="f-d"></p></div><div id="f-a"></div><div id="f-c"></div></div><p class="ft2" id="ftext"></p></div></footer>
+<dialog id="dl" aria-labelledby="d-n"><div class="dg"><div class="di" id="di"></div><div class="df2" id="df2"></div></div></dialog>
+
+<script>
+(function(){
+var C=CONFIG,$=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
+var esc=function(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var em=function(t){return esc(t).replace(/\*(.+?)\*/g,'<em>$1</em>')};
+var set=function(id,h){$('#'+id).innerHTML=h};
+var rp=function(n){return'Rp '+Number(n).toLocaleString('id-ID')};
+var CT=C.contact,FI=C.filters,L=C.labels,BK=C.booking,BL=BK.labels,SLT=C.slots,TR=C.trips,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var wa=function(m){window.open('https://wa.me/'+CT.whatsapp+'?text='+encodeURIComponent(m),'_blank')};
+var hue=function(i){return(95+i*47)%360};
+/* situs, tema, font */
+document.documentElement.lang=C.site.lang;document.title=C.site.title;$('meta[name=description]').content=C.site.description;
+if(!C.site.noindex)$('meta[name=robots]').remove();
+var T=C.theme,rt=document.documentElement.style;[['bg','bg'],['ink','ink'],['ac','accent'],['a2','accent2'],['cd','card'],['mu','muted'],['ln','line']].forEach(function(p){rt.setProperty('--'+p[0],T[p[1]])});
+var F=C.site.fonts;rt.setProperty('--d',"'"+F.display+"',system-ui,sans-serif");rt.setProperty('--b',"'"+F.body+"',system-ui,sans-serif");
+var lk=document.createElement('link');lk.rel='stylesheet';lk.href='https://fonts.googleapis.com/css2?family='+F.display.replace(/ /g,'+')+':wght@600;700&family='+F.body.replace(/ /g,'+')+':wght@400;500;600;700&display=swap';document.head.appendChild(lk);
+if(C.demo.show){var d=$('#demo');d.hidden=false;d.innerHTML=esc(C.demo.text)+' <a href="'+esc(C.demo.backUrl)+'">'+esc(C.demo.backLabel)+'</a>'}
+/* logo, nav, footer */
+var lg='<i>'+esc(C.brand.glyph)+'</i>'+esc(C.brand.name);set('logo',lg);set('flogo',lg);set('ftext',esc(C.footer.text));
+set('nl',C.nav.links.map(function(l){return'<a href="'+esc(l.href)+'">'+esc(l.label)+'</a>'}).join('')+'<button class="btn a" id="n-c">'+esc(C.nav.cta.label)+'</button>');
+$('#n-c').addEventListener('click',function(){wa((BK.waPrefix?BK.waPrefix+' ':'')+C.nav.cta.message)});
+var FL=C.footer.labels;set('f-d',esc(CT.email));set('f-a','<b>'+esc(FL.address)+'</b><p>'+esc(CT.address)+'</p>');set('f-c','<b>'+esc(FL.contact)+'</b><p><a href="https://wa.me/'+esc(CT.whatsapp)+'">'+esc(CT.phone)+'</a></p><p>'+esc(FL.hours)+': '+esc(CT.hours)+'</p>');
+/* hero & cara */
+var H=C.hero;set('h-l',esc(H.label));set('h-t',em(H.title));set('h-x',esc(H.lead));$('#h-b').textContent=H.primary.label;$('#h-b').href=H.primary.href;
+var HW=C.how;set('w-l',esc(HW.label));set('w-t',em(HW.title));set('hw',HW.steps.map(function(x){return'<div class="hs"><span class="ic" aria-hidden="true">'+esc(x.icon)+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p></div>'}).join(''));
+/* data jadwal */
+var today=new Date();today.setHours(0,0,0,0);
+var taken={};TR.forEach(function(t){t.departures.forEach(function(d){taken[t.id+'|'+d.date]=d.taken})});
+function deps(t){return t.departures.filter(function(d){return new Date(d.date+'T00:00')>=today}).sort(function(a,b){return a.date<b.date?-1:1})}
+function left(t,d){return Math.max(0,d.quota-(taken[t.id+'|'+d.date]||0))}
+function fd(iso,o){return new Date(iso+'T00:00').toLocaleDateString('id-ID',o)}
+var sel={},st={q:'',cat:'',mo:'',sort:'soon',av:false,view:'grid'};
+TR.forEach(function(t,i){t.__i=i;var ds=deps(t);sel[t.id]=ds.length?(ds.filter(function(d){return left(t,d)>0})[0]||ds[0]).date:''});
+/* filter UI */
+set('l-m',esc(FI.monthLabel));set('l-s',esc(FI.sortLabel));set('l-a',esc(FI.availLabel));$('#q').placeholder=FI.searchPlaceholder;$('#q').setAttribute('aria-label',FI.searchPlaceholder);set('em',esc(FI.empty));
+var months=[];TR.forEach(function(t){deps(t).forEach(function(d){var m=d.date.slice(0,7);if(months.indexOf(m)<0)months.push(m)})});months.sort();
+set('mo','<option value="">'+esc(FI.monthAll)+'</option>'+months.map(function(m){return'<option value="'+m+'">'+esc(fd(m+'-01',{month:'long',year:'numeric'}))+'</option>'}).join(''));
+set('so',FI.sorts.map(function(s){return'<option value="'+esc(s.key)+'">'+esc(s.label)+'</option>'}).join(''));
+var cats=TR.map(function(t){return t.category}).filter(function(c,i,a){return a.indexOf(c)==i});
+set('cats',['<button class="ch" data-c="" aria-pressed="true">'+esc(FI.all)+'</button>'].concat(cats.map(function(c){return'<button class="ch" data-c="'+esc(c)+'" aria-pressed="false">'+esc(c)+'</button>'})).join(''));
+set('vs','<button data-v="grid" aria-pressed="true">'+esc(FI.viewGrid)+'</button><button data-v="list" aria-pressed="false">'+esc(FI.viewList)+'</button>');
+/* statistik */
+function stats(){var n=0,s=0,dn=0;TR.forEach(function(t){var ds=deps(t);if(ds.length)n++;ds.forEach(function(d){dn++;s+=left(t,d)})});var SL=H.statLabels;set('sts','<div><b>'+n+'</b><small>'+esc(SL.trips)+'</small></div><div><b>'+dn+'</b><small>'+esc(SL.departures)+'</small></div><div><b>'+s+'</b><small>'+esc(SL.slots)+'</small></div>')}
+/* kartu */
+function lvl(t,d){var q=left(t,d),r=q/d.quota;return q<=0?'fu':(r<=.25?'lo':'')}
+function qinfo(t,d){var q=left(t,d),tk=d.quota-q;return'<div class="bar '+lvl(t,d)+'"><i style="width:'+Math.round(tk/d.quota*100)+'%"></i></div><div class="qt"><span>'+(q>0?'<b>'+L.left+' '+q+'</b> '+L.slots:'<b>'+L.full+'</b>')+'</span><span>'+tk+' / '+d.quota+'</span></div>'}
+function card(t,i){var ds=deps(t),cur=ds.filter(function(d){return d.date==sel[t.id]})[0]||ds[0];
+return'<article class="tc" data-id="'+esc(t.id)+'" style="--h:'+hue(t.__i)+';--i:'+i+'"><div class="tv"><span class="df '+esc(t.difficulty)+'">'+esc(L.difficulty[t.difficulty])+'</span><span class="du">'+esc(t.duration)+'</span>'+(t.image?'<img src="'+esc(t.image)+'" alt="'+esc(t.name)+'" loading="lazy">':'<span class="e" aria-hidden="true">'+esc(t.icon)+'</span>')+'</div><div class="tb"><small>'+esc(t.category)+'</small><h3>'+esc(t.name)+'</h3><p class="tl">'+esc(t.tagline)+'</p>'
++(cur?'<div class="dts">'+ds.map(function(d){return'<button class="dt'+(left(t,d)<=0?' fu':'')+'" data-d="'+d.date+'" aria-pressed="'+(d.date==cur.date)+'">'+esc(fd(d.date,{weekday:'short',day:'numeric',month:'short'}))+'</button>'}).join('')+'</div><div class="qb">'+qinfo(t,cur)+'</div>':'<p class="tn">'+esc(L.soon)+'</p>')
++'<div class="tf"><div><small>'+esc(L.from)+'</small><b>'+rp(t.price)+'<span>'+esc(L.perPerson)+'</span></b></div>'+(cur?'<button class="btn a s" data-a="join">'+esc(left(t,cur)>0?L.join:L.waitlist)+'</button>':'')+'</div></div></article>'}
+function visible(){var q=st.q,l=TR.filter(function(t){var ds=deps(t);if(st.mo)ds=ds.filter(function(d){return d.date.slice(0,7)==st.mo});if(st.av)ds=ds.filter(function(d){return left(t,d)>0});
+return ds.length&&(!st.cat||t.category==st.cat)&&(!q||(t.name+' '+t.tagline+' '+t.category).toLowerCase().indexOf(q)>=0)});
+var first=function(t){var ds=deps(t);return ds.length?ds[0].date:'9'};var tot=function(t){return deps(t).reduce(function(a,d){return a+left(t,d)},0)};
+if(st.sort=='price-asc')l.sort(function(a,b){return a.price-b.price});else if(st.sort=='price-desc')l.sort(function(a,b){return b.price-a.price});else if(st.sort=='slots')l.sort(function(a,b){return tot(b)-tot(a)});else l.sort(function(a,b){return first(a)<first(b)?-1:1});return l}
+function render(){var l=visible(),g=st.view=='grid';$('#gd').hidden=!g;$('#ls').hidden=g;
+if(g)set('gd',l.map(card).join(''));else{var rows=[];l.forEach(function(t){deps(t).forEach(function(d){if(st.mo&&d.date.slice(0,7)!=st.mo)return;if(st.av&&left(t,d)<=0)return;rows.push([t,d])})});rows.sort(function(a,b){return a[1].date<b[1].date?-1:1});var cm='',n=0,h='';
+rows.forEach(function(r){var t=r[0],d=r[1],m=d.date.slice(0,7);if(m!=cm){cm=m;h+='<div class="lm">'+esc(fd(m+'-01',{month:'long',year:'numeric'}))+'</div>'}
+h+='<div class="lr" style="--i:'+(n++)+'"><div class="ld"><b>'+fd(d.date,{day:'numeric'})+'</b><small>'+esc(fd(d.date,{weekday:'short'}))+'</small></div><div class="ln"><h3>'+esc(t.name)+'</h3><span class="m">'+esc(t.duration)+' · '+esc(L.difficulty[t.difficulty])+'</span></div><div class="lq">'+qinfo(t,d)+'</div><div class="lp pp">'+rp(t.price)+'</div><div class="la"><button class="btn a s" data-j="'+esc(t.id)+'" data-d="'+d.date+'">'+esc(left(t,d)>0?L.join:L.waitlist)+'</button></div></div>'});set('ls',h||'')}
+set('cn',l.length+' '+esc(FI.countLabel));$('#em').classList.toggle('on',!l.length);stats()}
+$('#q').addEventListener('input',function(){st.q=this.value.trim().toLowerCase();render()});
+$('#mo').addEventListener('change',function(){st.mo=this.value;render()});$('#so').addEventListener('change',function(){st.sort=this.value;render()});$('#av').addEventListener('change',function(){st.av=this.checked;render()});
+$('#cats').addEventListener('click',function(e){var b=e.target.closest('.ch');if(!b)return;$$('#cats .ch').forEach(function(x){x.setAttribute('aria-pressed',x==b)});st.cat=b.dataset.c;render()});
+$('#vs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;$$('#vs button').forEach(function(x){x.setAttribute('aria-pressed',x==b)});st.view=b.dataset.v;render()});
+$('#gd').addEventListener('click',function(e){var c=e.target.closest('.tc');if(!c)return;var t=TR.filter(function(x){return x.id==c.dataset.id})[0];
+var dt=e.target.closest('.dt');if(dt){sel[t.id]=dt.dataset.d;var ds=deps(t),cur=ds.filter(function(d){return d.date==sel[t.id]})[0];$$('.dt',c).forEach(function(b){b.setAttribute('aria-pressed',b==dt)});$('.qb',c).innerHTML=qinfo(t,cur);$('[data-a=join]',c).textContent=left(t,cur)>0?L.join:L.waitlist;return}
+openD(t.id,sel[t.id])});
+$('#ls').addEventListener('click',function(e){var b=e.target.closest('[data-j]');if(b)openD(b.dataset.j,b.dataset.d)});
+/* dialog booking */
+var dl=$('#dl'),g=1;
+function openD(id,date){var t=TR.filter(function(x){return x.id==id})[0],ds=deps(t),I=L.info;g=1;
+set('di','<div class="dv" style="--h:'+hue(t.__i)+'">'+(t.image?'<img src="'+esc(t.image)+'" alt="'+esc(t.name)+'">':esc(t.icon))+'</div><div class="dx"><small style="font:700 14px var(--d);letter-spacing:.14em;text-transform:uppercase;color:var(--ac)">'+esc(t.category)+' · '+esc(t.duration)+' · '+esc(L.difficulty[t.difficulty])+'</small><h2 id="d-n">'+esc(t.name)+'</h2><p>'+esc(t.tagline)+'</p><h4>'+esc(I.highlights)+'</h4><ul>'+t.highlights.map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul><h4>'+esc(I.includes)+'</h4><ul>'+t.includes.map(function(x){return'<li>'+esc(x)+'</li>'}).join('')+'</ul><h4>'+esc(I.meeting)+'</h4><p>'+esc(t.meeting)+'</p></div>');
+set('df2','<button class="x" id="d-x" aria-label="'+esc(BL.close)+'">✕</button><h3>'+esc(BK.title)+'</h3><form id="bf"><div class="f"><label for="bd">'+esc(BL.date)+'</label><select id="bd">'+ds.map(function(d){return'<option value="'+d.date+'"'+(d.date==date?' selected':'')+'>'+esc(fd(d.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'}))+' — '+(left(t,d)>0?L.left+' '+left(t,d):L.full)+'</option>'}).join('')+'</select></div><div id="bn"></div><div class="f"><b>'+esc(BL.guests)+'</b><div class="gs"><button type="button" id="gm" aria-label="Kurangi">−</button><b id="gn" aria-live="polite"></b><button type="button" id="gp" aria-label="Tambah">+</button></div></div><div class="f"><label for="bm">'+esc(BL.name)+'</label><input id="bm" required autocomplete="name"></div><div class="f"><label for="bp">'+esc(BL.phone)+'</label><input id="bp" type="tel" required autocomplete="tel"></div><div class="f"><label for="bc">'+esc(BL.note)+'</label><textarea id="bc"></textarea></div><div class="tt"><span>'+esc(BL.total)+'</span><b id="bt"></b></div><button class="btn a" type="submit" id="bs"></button></form>');
+function cur(){return ds.filter(function(d){return d.date==$('#bd').value})[0]}
+function up(){var d=cur(),q=left(t,d),mx=q>0?Math.min(q,BK.maxPerBooking):BK.maxPerBooking;g=Math.min(Math.max(1,g),mx);set('gn',g+' '+esc(BL.guestUnit));set('bt',rp(t.price*g));set('bn',q>0?'':'<p class="fn">'+esc(BL.fullNote)+'</p>');$('#bs').textContent=q>0?BL.send:BL.sendWait}
+$('#bd').addEventListener('change',up);$('#gm').addEventListener('click',function(){g--;up()});$('#gp').addEventListener('click',function(){g++;up()});up();
+$('#d-x').addEventListener('click',function(){dl.close()});
+$('#bf').addEventListener('submit',function(e){e.preventDefault();var d=cur(),q=left(t,d);
+wa((BK.waPrefix?BK.waPrefix+' ':'')+(q>0?BK.greeting:BK.waitGreeting)+'\n\n'+t.name+' ('+t.duration+')\n'+BL.date+': '+fd(d.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'\n'+BL.guests+': '+g+' '+BL.guestUnit+'\n'+BL.total+': '+rp(t.price*g)+'\n\n'+BL.name+': '+$('#bm').value+'\n'+BL.phone+': '+$('#bp').value+($('#bc').value?'\n'+BL.note+': '+$('#bc').value:''))});
+dl.showModal()}
+dl.addEventListener('click',function(e){if(e.target==dl)dl.close()});
+/* kuota langsung (opsional) */
+function poll(){if(!SLT.endpoint)return;fetch(SLT.endpoint,{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var ch=false;Object.keys(j).forEach(function(k){if(typeof j[k]=='number'&&taken[k]!==j[k]){taken[k]=j[k];ch=true}});if(ch&&!dl.open)render()}).catch(function(){})}
+if(SLT.endpoint){poll();setInterval(poll,SLT.pollMs)}
+/* nav */
+var nt=$('#nt'),nl=$('#nl');nt.addEventListener('click',function(){var o=nl.classList.toggle('open');nt.textContent=o?'✕':'☰';nt.setAttribute('aria-expanded',o)});
+$$('#nl a').forEach(function(a){a.addEventListener('click',function(){nl.classList.remove('open');nt.textContent='☰'})});
+render();
+/* judul per kata + reveal */
+$$('h1,h2').forEach(function(h){if(h.closest('dialog'))return;var k=0;(function sp(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType==3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;if(/^\s+$/.test(t))f.appendChild(document.createTextNode(t));else{var x=document.createElement('span');x.className='w';x.style.setProperty('--w',k++);x.textContent=t;f.appendChild(x)}});n.replaceChild(f,c)}else if(c.nodeType==1)sp(c)})})(h)});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+$$('.rv').forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>

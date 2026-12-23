@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etalase</title>
+<meta name="description" content="">
+<meta name="robots" content="noindex">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!--
+=====================================================================
+ TEMPLATE T-07 · ETALASE  —  Musika RH Studio
+ SEMUA isi & pengaturan ada di blok CONFIG di bawah ini.
+ Cukup edit CONFIG; jangan ubah HTML/CSS/JS di bawahnya.
+ Penanda *kata* pada teks judul = kata beraksen warna.
+ Fitur: grid produk padat, filter kategori/harga/stok, cari, urutkan,
+        "muat lebih banyak", keranjang -> WhatsApp, PANEL ADMIN DEMO.
+ PANEL ADMIN DEMO: perubahan produk tersimpan di browser ini saja
+ (localStorage). PIN-nya terlihat di source — hanya untuk demo.
+ Untuk produksi, ganti dengan autentikasi & database sungguhan
+ (mis. Firebase Auth + Firestore) — ini bagian paket Business.
+=====================================================================
+-->
+<script>
+const CONFIG={
+  /* ---------- SITUS ---------- */
+  site:{
+    lang:'id',
+    title:'Etalase Kita — Toko Serba Ada',
+    description:'Toko dengan banyak pilihan produk. Cari, saring, dan pesan langsung lewat WhatsApp.',
+    noindex:true,                       // ubah ke false saat dipakai klien
+    fonts:{display:'Plus Jakarta Sans',body:'Plus Jakarta Sans'}   // nama font Google Fonts
+  },
+  /* ---------- TEMA WARNA ---------- */
+  theme:{bg:'#f6f4ef',ink:'#17201b',primary:'#1f6f54',accent:'#ff6b4a',card:'#ffffff',muted:'#69736d',line:'#e1ddd2'},
+  /* ---------- BANNER DEMO ---------- */
+  demo:{show:true,text:'Contoh template T-07 · Etalase — semua konten adalah placeholder',backLabel:'← Kembali ke Katalog',backUrl:'/template.html'},
+  /* ---------- IDENTITAS USAHA ---------- */
+  brand:{name:'Etalase Kita',glyph:'◈'},
+  topbar:{text:'Pesan mudah lewat WhatsApp · Stok diperbarui rutin'},
+  /* ---------- KONTAK ---------- */
+  contact:{phone:'08xx-xxxx-xxxx',whatsapp:'6282111887939',email:'toko@contoh.co.id',address:'Jl. Contoh Niaga No. 10, Kota Anda',hours:'Setiap hari, 09.00 – 21.00'},
+  /* ---------- HERO & PROMO (category: nama kategori yang akan difilter saat diklik, kosong = semua) ---------- */
+  hero:{
+    label:'Koleksi Terbaru',title:'Semua kebutuhan, satu *etalase.*',
+    lead:'Ratusan pilihan dalam satu tempat. Saring sesuai kebutuhan, tambahkan ke keranjang, dan pesan lewat WhatsApp.',
+    primary:{label:'Belanja Sekarang →',category:''},
+    promos:[{icon:'👕',title:'Fashion',text:'Pakaian & aksesori harian',category:'Fashion'},{icon:'🎧',title:'Gadget',text:'Aksesori & perangkat kecil',category:'Gadget'}]
+  },
+  /* ---------- TOKO ---------- */
+  shop:{
+    title:'Semua *produk*',intro:'Contoh produk & harga — ganti dengan produk asli toko Anda.',
+    searchPlaceholder:'Cari produk…',all:'Semua kategori',categoryLabel:'Kategori',priceLabel:'Harga maksimum',availableLabel:'Hanya yang tersedia',
+    sortLabel:'Urutkan',sorts:[{key:'default',label:'Rekomendasi'},{key:'price-asc',label:'Harga terendah'},{key:'price-desc',label:'Harga tertinggi'},{key:'name',label:'Nama A–Z'}],
+    countLabel:'produk',loadMore:'Muat lebih banyak',empty:'Tidak ada produk yang cocok dengan filter ini.',filterBtn:'Filter',reset:'Atur ulang',
+    pageSize:12,lowStock:5,
+    labels:{stock:'Stok',low:'Tersisa',out:'Habis',add:'Tambah',added:'Ditambahkan ke keranjang'}
+  },
+  /* ---------- PRODUK (price/oldPrice/stock: angka; icon: emoji; image: URL foto; badge: label) ---------- */
+  products:[
+    {name:'Kaos Polos Katun',category:'Fashion',price:79000,oldPrice:99000,stock:24,icon:'👕',image:'',badge:'Diskon'},
+    {name:'Kemeja Linen',category:'Fashion',price:159000,stock:9,icon:'👔',image:'',badge:'Baru'},
+    {name:'Totebag Kanvas',category:'Fashion',price:65000,stock:30,icon:'👜',image:'',badge:''},
+    {name:'Topi Baseball',category:'Fashion',price:55000,stock:0,icon:'🧢',image:'',badge:''},
+    {name:'Celana Chino',category:'Fashion',price:189000,oldPrice:229000,stock:14,icon:'👖',image:'',badge:'Diskon'},
+    {name:'Sepatu Kasual',category:'Fashion',price:249000,stock:4,icon:'👟',image:'',badge:'Terlaris'},
+    {name:'Mug Keramik',category:'Rumah',price:45000,stock:40,icon:'☕',image:'',badge:''},
+    {name:'Lilin Aroma',category:'Rumah',price:68000,stock:18,icon:'🕯️',image:'',badge:'Baru'},
+    {name:'Rak Dinding Mini',category:'Rumah',price:120000,stock:7,icon:'🪵',image:'',badge:''},
+    {name:'Botol Minum 600ml',category:'Rumah',price:72000,stock:26,icon:'🧴',image:'',badge:'Terlaris'},
+    {name:'Set Piring 4 Pcs',category:'Rumah',price:135000,oldPrice:160000,stock:11,icon:'🍽️',image:'',badge:'Diskon'},
+    {name:'Earphone Nirkabel',category:'Gadget',price:199000,stock:15,icon:'🎧',image:'',badge:'Terlaris'},
+    {name:'Power Bank 10.000 mAh',category:'Gadget',price:165000,stock:3,icon:'🔋',image:'',badge:''},
+    {name:'Casing Ponsel',category:'Gadget',price:49000,stock:50,icon:'📱',image:'',badge:''},
+    {name:'Lampu Meja LED',category:'Gadget',price:110000,stock:12,icon:'💡',image:'',badge:'Baru'},
+    {name:'Kabel Data 1m',category:'Gadget',price:29000,stock:80,icon:'🔌',image:'',badge:''},
+    {name:'Sabun Cuci Muka',category:'Perawatan',price:42000,stock:35,icon:'🧼',image:'',badge:''},
+    {name:'Lotion Tubuh',category:'Perawatan',price:58000,stock:0,icon:'🧴',image:'',badge:''},
+    {name:'Sikat Gigi Bambu',category:'Perawatan',price:18000,stock:60,icon:'🪥',image:'',badge:'Baru'}
+  ],
+  /* ---------- PESANAN VIA WHATSAPP ---------- */
+  order:{
+    greeting:'Halo, saya ingin memesan:',
+    types:[{label:'Ambil di toko',askAddress:false},{label:'Kirim ke alamat',askAddress:true}],
+    labels:{cart:'Keranjang',title:'Pesanan Anda',empty:'Keranjang masih kosong.',name:'Nama',type:'Jenis pesanan',address:'Alamat pengiriman',note:'Catatan (opsional)',total:'Total',send:'Kirim via WhatsApp →',close:'Tutup',item:'item'},
+    waPrefix:'[Demo Etalase]'            // kosongkan ('') saat dipakai klien
+  },
+  /* ---------- PANEL ADMIN DEMO ---------- */
+  admin:{
+    enabled:true,                       // false = sembunyikan tombol admin
+    pin:'1234',                         // PIN DEMO — terlihat di source, jangan dipakai untuk produksi
+    storageKey:'etalase-demo-products',
+    labels:{open:'Admin',title:'Panel Admin (Demo)',note:'Perubahan hanya tersimpan di browser ini. Ekspor JSON lalu salin ke CONFIG.products agar permanen.',pinLabel:'Masukkan PIN',pinWrong:'PIN salah.',unlock:'Masuk',add:'+ Produk Baru',export:'Ekspor JSON',reset:'Kembalikan Bawaan',resetAsk:'Kembalikan semua produk ke data bawaan?',edit:'Ubah',del:'Hapus',delAsk:'Hapus produk ini?',save:'Simpan',cancel:'Batal',close:'Tutup',
+      f:{name:'Nama produk',category:'Kategori',price:'Harga',oldPrice:'Harga coret (opsional)',stock:'Stok',badge:'Label (opsional)',icon:'Ikon (emoji)',image:'URL foto (opsional)'}}
+  },
+  /* ---------- FOOTER ---------- */
+  footer:{text:'© 2026 Etalase Kita · Template T-07 oleh Musika RH Studio',labels:{address:'Alamat',hours:'Jam layanan',contact:'Kontak'}}
+};
+</script>
+<style>
+:root{--bg:#f6f4ef;--ink:#17201b;--pr:#1f6f54;--ac:#ff6b4a;--cd:#fff;--mu:#69736d;--ln:#e1ddd2;--d:'Plus Jakarta Sans',system-ui,sans-serif;--b:'Plus Jakarta Sans',system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--b);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}ul{list-style:none}img{max-width:100%;display:block}button,input,select{font-family:inherit}
+::selection{background:var(--pr);color:#fff}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+[id]{scroll-margin-top:96px}
+.wrap{width:min(1280px,100% - 40px);margin:auto}
+.demo{background:var(--ink);color:#cfd6d1;font-size:12.5px;text-align:center;padding:9px 16px}.demo a{color:#ffb4a2;margin-left:10px;text-decoration:underline}
+.tb{background:var(--pr);color:#fff;text-align:center;font:600 13px var(--b);padding:8px 14px;letter-spacing:.02em}
+h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:1.05}
+h2{font-size:clamp(28px,3.6vw,46px)}
+em{font-style:normal;color:var(--pr)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:12px;background:var(--pr);color:#fff;font:700 15px var(--b);border:2px solid var(--pr);cursor:pointer;transition:transform .25s,background .25s,color .25s}
+.btn:hover{transform:translateY(-2px);background:var(--ink);border-color:var(--ink)}.btn.o{background:transparent;color:var(--ink);border-color:var(--ink)}.btn.o:hover{background:var(--ink);color:#fff}.btn.a{background:var(--ac);border-color:var(--ac)}.btn.a:hover{background:var(--ink);border-color:var(--ink)}
+.btn.s{padding:9px 16px;font-size:13.5px;border-radius:10px}
+.rv{transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}.js .rv{opacity:0;transform:translateY(28px)}.js .rv.in{opacity:1;transform:none}
+.w{display:inline-block}.js .w{opacity:0;transform:translateY(.5em)}.js .in .w{opacity:1;transform:none;transition:opacity .6s,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--w,0)*40ms)}
+/* header */
+header{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--ln)}
+.hd{width:min(1280px,100% - 40px);margin:auto;display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font:800 22px var(--d);letter-spacing:-.04em}.logo i{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--pr);color:#fff;font-style:normal;font-size:18px}
+.hs{position:relative;max-width:560px;width:100%;margin:auto}.hs input{width:100%;background:var(--cd);border:1.5px solid var(--ln);border-radius:12px;padding:12px 16px 12px 44px;font:500 15px var(--b);color:var(--ink)}.hs input:focus{outline:0;border-color:var(--pr)}.hs::before{content:"⌕";position:absolute;left:16px;top:50%;transform:translateY(-52%);font-size:22px;color:var(--mu)}
+.cbn{position:relative;display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border:0;border-radius:12px;padding:11px 18px;font:700 14.5px var(--b);cursor:pointer;transition:background .25s}.cbn:hover{background:var(--pr)}.cbn b{min-width:24px;height:24px;border-radius:99px;background:var(--ac);display:grid;place-items:center;font-size:12.5px;padding:0 6px;transition:transform .3s}.cbn b.bump{animation:bp .4s}@keyframes bp{50%{transform:scale(1.5)}}
+/* hero */
+.hero{padding:26px 0 8px}
+.hg{display:grid;grid-template-columns:1.6fr 1fr;gap:18px}
+.hm{background:var(--pr);color:#fff;border-radius:26px;padding:clamp(28px,4vw,56px);position:relative;overflow:hidden;min-height:340px;display:flex;flex-direction:column;justify-content:center}
+.hm::after{content:"";position:absolute;right:-90px;bottom:-90px;width:340px;height:340px;border-radius:50%;background:var(--ac);opacity:.9;animation:dr 9s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(-24px,-18px) scale(1.08)}}
+.hm>*{position:relative;z-index:1}
+.hm .lab{font:700 12px var(--b);letter-spacing:.16em;text-transform:uppercase;color:#bfe9d8;margin-bottom:14px}
+.hm h1{font-size:clamp(36px,5vw,66px);max-width:12ch}.hm em{color:#ffd3c6}
+.hm p{max-width:40ch;margin:16px 0 26px;color:#dff3ea}
+.hm .btn{background:#fff;color:var(--ink);border-color:#fff;width:max-content}.hm .btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pm{display:grid;gap:18px}
+.pc2{background:var(--cd);border:1px solid var(--ln);border-radius:22px;padding:24px;display:flex;align-items:center;gap:20px;text-align:left;cursor:pointer;transition:transform .3s,box-shadow .3s;color:var(--ink)}.pc2:hover{transform:translateY(-4px);box-shadow:0 18px 34px -22px #1f6f54aa}
+.pc2 .ic{font-size:54px;transition:transform .4s}.pc2:hover .ic{transform:scale(1.15) rotate(-6deg)}.pc2 b{display:block;font:800 22px var(--d);letter-spacing:-.03em}.pc2 span{color:var(--mu);font-size:14.5px}
+/* toko */
+.shop{padding:clamp(40px,6vw,76px) 0 clamp(60px,8vw,100px)}
+.sht{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}.sht p{color:var(--mu);margin-top:8px;font-size:14.5px}
+.sg{display:grid;grid-template-columns:250px 1fr;gap:34px;align-items:start}
+.sd{position:sticky;top:96px;background:var(--cd);border:1px solid var(--ln);border-radius:20px;padding:22px}
+.sd h3{font:700 12px var(--b);letter-spacing:.16em;text-transform:uppercase;color:var(--mu);margin-bottom:12px}.sd section{margin-bottom:24px}
+.cl button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:9px 12px;border-radius:10px;border:0;background:none;font:600 14.5px var(--b);cursor:pointer;color:var(--ink);transition:background .2s;margin-bottom:2px}.cl button:hover{background:var(--bg)}.cl button[aria-pressed=true]{background:var(--pr);color:#fff}.cl small{font-weight:600;opacity:.65}
+.pr input[type=range]{width:100%;accent-color:var(--pr)}.pr output{display:block;font:800 18px var(--d);margin-top:4px}
+.tg{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14.5px;cursor:pointer}.tg input{width:18px;height:18px;accent-color:var(--pr)}
+.fbt{display:none}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}.bar .ct{font-weight:600;color:var(--mu);font-size:14.5px}
+.bar select{background:var(--cd);border:1.5px solid var(--ln);border-radius:10px;padding:9px 14px;font:600 14px var(--b);color:var(--ink);cursor:pointer}
+.gd{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pc{background:var(--cd);border:1px solid var(--ln);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;animation:pop .5s backwards;animation-delay:calc(var(--i,0)*40ms);transition:transform .3s,box-shadow .3s}.pc:hover{transform:translateY(-5px);box-shadow:0 18px 32px -22px #17201b99}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.im{position:relative;aspect-ratio:1;background:linear-gradient(145deg,#e9efe9,#dfe7df);display:grid;place-items:center;font-size:clamp(52px,6vw,80px);overflow:hidden}.im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}.pc:hover .im img{transform:scale(1.07)}.im .e{transition:transform .5s}.pc:hover .im .e{transform:scale(1.14) rotate(-5deg)}
+.bd{position:absolute;top:10px;left:10px;background:var(--ink);color:#fff;font:700 10.5px var(--b);letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;z-index:1}.bd.s{background:var(--ac)}
+.pc.out .im{filter:grayscale(1);opacity:.55}
+.pb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}.pb small{font:600 11.5px var(--b);letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}.pb h3{font:700 15.5px/1.3 var(--d);letter-spacing:-.015em}
+.pp{font:800 17px var(--d);margin-top:4px}.pp s{font:500 13px var(--b);color:var(--mu);margin-left:6px}
+.sk{font-size:12.5px;font-weight:600;color:var(--pr)}.sk.l{color:#c2410c}.sk.o{color:#b91c1c}
+.ctl{margin-top:auto;padding-top:10px}.ctl .btn{width:100%}.ctl .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;background:var(--mu);border-color:var(--mu)}
+.sp{display:flex;align-items:center;justify-content:space-between;background:var(--ink);color:#fff;border-radius:12px;padding:4px}.sp button{width:38px;height:38px;border-radius:9px;border:0;background:none;color:inherit;font-size:20px;cursor:pointer}.sp button:hover{background:var(--pr)}.sp b{font-size:15px}
+.mr{display:block;margin:30px auto 0}.em{text-align:center;color:var(--mu);padding:50px 0;display:none}.em.on{display:block}
+/* dialog */
+dialog{border:0;color:var(--ink);padding:0;background:var(--bg)}dialog::backdrop{background:#17201b99}
+#dr{margin:0 0 0 auto;height:100vh;max-height:none;width:min(440px,100%);animation:sl .4s cubic-bezier(.2,.7,.2,1)}@keyframes sl{from{transform:translateX(100%)}}
+#ad{margin:auto;width:min(980px,calc(100% - 24px));max-height:calc(100vh - 24px);border-radius:20px;overflow:auto;animation:zi .4s cubic-bezier(.2,.7,.2,1)}@keyframes zi{from{opacity:0;transform:scale(.95)}}
+.dr{display:flex;flex-direction:column;height:100%;padding:26px}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.dh h3{font-size:26px}.dh button{width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:none;font-size:15px;cursor:pointer}
+.dl{flex:1;overflow:auto}.dl li{display:grid;grid-template-columns:48px 1fr auto;gap:2px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--ln)}.dl .ic{grid-row:1/3;font-size:32px;text-align:center}.dl b{font-weight:700;font-size:14.5px}.dl small{color:var(--mu);grid-column:2}.dl .sp{grid-row:1/3;grid-column:3}
+.df{padding-top:16px}.f{margin-bottom:12px}.f label{display:block;font:700 11px var(--b);letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin-bottom:4px}.f input,.f select,.f textarea{width:100%;background:var(--cd);border:1.5px solid var(--ln);border-radius:10px;padding:11px 14px;font:500 15.5px var(--b);color:var(--ink)}.f input:focus,.f select:focus,.f textarea:focus{outline:0;border-color:var(--pr)}.f textarea{min-height:56px;resize:vertical}
+.tt{display:flex;justify-content:space-between;font:800 22px var(--d);margin:6px 0 14px}.df .btn{width:100%}
+.ai{padding:26px}.ai>p{color:var(--mu);font-size:14px;margin-bottom:18px}.ab{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.at{width:100%;border-collapse:collapse;font-size:14px}.at th{text-align:left;font:700 11px var(--b);letter-spacing:.12em;text-transform:uppercase;color:var(--mu);padding:8px 6px;border-bottom:2px solid var(--ln)}.at td{padding:9px 6px;border-bottom:1px solid var(--ln);vertical-align:middle}.at .ic{font-size:24px}.at .ac{white-space:nowrap;text-align:right}.at .ac button{margin-left:6px}
+.af{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.af .fw{grid-column:1/-1}
+.pin{max-width:340px;margin:30px auto}.pin p{color:#b91c1c;font-size:14px;min-height:22px;margin-top:6px}
+footer{background:var(--ink);color:#c8d0cb;padding:44px 0 34px;font-size:14.5px}.fg{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px}.fg .logo{color:#fff;margin-bottom:12px}.fg b{display:block;font:700 11.5px var(--b);letter-spacing:.16em;text-transform:uppercase;color:#7fb8a1;margin-bottom:6px}.fg a:hover{color:#fff}
+.fb{margin-top:30px;padding-top:20px;border-top:1px solid #ffffff22;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;font-size:13px}.fb button{background:none;border:1px solid #ffffff44;color:#c8d0cb;border-radius:8px;padding:6px 14px;cursor:pointer;font-size:13px}.fb button:hover{background:#fff;color:var(--ink)}
+.ts{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:99px;font:600 14px var(--b);z-index:90;transition:transform .4s cubic-bezier(.2,.7,.2,1);pointer-events:none}.ts.on{transform:translate(-50%,0)}
+@media(max-width:1100px){.gd{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){
+.hd{grid-template-columns:auto auto;grid-template-areas:"l c" "s s";height:auto;padding:12px 0;gap:12px}.logo{grid-area:l}.cbn{grid-area:c;justify-self:end}.hs{grid-area:s;max-width:none}
+.hg,.fg{grid-template-columns:1fr}.pm{grid-template-columns:1fr 1fr}.pc2{flex-direction:column;align-items:flex-start;gap:8px;padding:18px}
+.sg{grid-template-columns:1fr;gap:16px}.fbt{display:inline-flex}.sd{position:static;display:none}.sd.open{display:block}[id]{scroll-margin-top:130px}
+}
+@media(max-width:620px){.gd{grid-template-columns:1fr 1fr;gap:12px}.pb{padding:12px}.pb h3{font-size:14px}.af{grid-template-columns:1fr}.at .hm2{display:none}.pm{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv,.js .w{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<noscript><p style="padding:40px;text-align:center">Aktifkan JavaScript untuk melihat halaman ini.</p></noscript>
+<div class="demo" id="demo" hidden></div>
+<div class="tb" id="tb"></div>
+<header><div class="hd"><a href="#" class="logo" id="logo"></a><div class="hs"><input id="q" type="search"></div><button class="cbn" id="cbn"><span id="cbl"></span><b id="cbc">0</b></button></div></header>
+<main>
+<section class="hero"><div class="wrap hg">
+<div class="hm rv"><p class="lab" id="h-l"></p><h1 id="h-t"></h1><p id="h-x"></p><button class="btn" id="h-b"></button></div>
+<div class="pm rv" id="pm"></div></div></section>
+<section class="shop" id="toko"><div class="wrap">
+<div class="sht rv"><div><h2 id="s-t"></h2><p id="s-i"></p></div><button class="btn o s fbt" id="fb"></button></div>
+<div class="sg"><aside class="sd" id="sd"><section><h3 id="s-cl"></h3><div class="cl" id="cl"></div></section><section class="pr"><h3 id="s-pl"></h3><input type="range" id="rg" aria-label="Harga maksimum"><output id="rv2"></output></section><section><label class="tg"><input type="checkbox" id="av"><span id="s-al"></span></label></section><button class="btn o s" id="rs"></button></aside>
+<div><div class="bar"><span class="ct" id="cn" aria-live="polite"></span><label><span class="sr" style="position:absolute;left:-9999px" id="s-sl"></span><select id="so"></select></label></div>
+<div class="gd" id="gd"></div><p class="em" id="em"></p><button class="btn o mr" id="mr" hidden></button></div></div></div></section>
+</main>
+<footer><div class="wrap"><div class="fg"><div><a href="#" class="logo" id="flogo"></a><p id="f-d"></p></div><div id="f-a"></div><div id="f-c"></div></div><div class="fb"><span id="ftext"></span><button id="adb" hidden></button></div></div></footer>
+<div class="ts" id="ts" role="status"></div>
+<dialog id="dr" aria-labelledby="dr-t"><div class="dr"><div class="dh"><h3 id="dr-t"></h3><button id="dr-x" aria-label="Tutup">✕</button></div><ul class="dl" id="dl"></ul><form class="df" id="of"></form></div></dialog>
+<dialog id="ad" aria-labelledby="ad-t"><div class="ai"><div class="dh"><h3 id="ad-t"></h3><button id="ad-x" aria-label="Tutup">✕</button></div><div id="ad-b"></div></div></dialog>
+
+<script>
+(function(){
+var C=CONFIG,$=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
+var esc=function(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var em=function(t){return esc(t).replace(/\*(.+?)\*/g,'<em>$1</em>')};
+var set=function(id,h){$('#'+id).innerHTML=h};
+var rp=function(n){return'Rp '+Number(n).toLocaleString('id-ID')};
+var SH=C.shop,SL=SH.labels,O=C.order,OL=O.labels,CT=C.contact,AD=C.admin,AL=AD.labels;
+/* situs, tema, font */
+document.documentElement.lang=C.site.lang;document.title=C.site.title;$('meta[name=description]').content=C.site.description;
+if(!C.site.noindex)$('meta[name=robots]').remove();
+var T=C.theme,rt=document.documentElement.style;[['bg','bg'],['ink','ink'],['pr','primary'],['ac','accent'],['cd','card'],['mu','muted'],['ln','line']].forEach(function(p){rt.setProperty('--'+p[0],T[p[1]])});
+var F=C.site.fonts;rt.setProperty('--d',"'"+F.display+"',system-ui,sans-serif");rt.setProperty('--b',"'"+F.body+"',system-ui,sans-serif");
+var lk=document.createElement('link');lk.rel='stylesheet';lk.href='https://fonts.googleapis.com/css2?family='+F.display.replace(/ /g,'+')+':wght@400;500;600;700;800&display=swap';document.head.appendChild(lk);
+if(C.demo.show){var d=$('#demo');d.hidden=false;d.innerHTML=esc(C.demo.text)+' <a href="'+esc(C.demo.backUrl)+'">'+esc(C.demo.backLabel)+'</a>'}
+/* data produk (config + simpan admin di localStorage) */
+function load(){try{var s=localStorage.getItem(AD.storageKey);return s?JSON.parse(s):null}catch(e){return null}}
+function save(){try{localStorage.setItem(AD.storageKey,JSON.stringify(P))}catch(e){}}
+var P=load()||JSON.parse(JSON.stringify(C.products));P.forEach(function(p,i){if(!p.id)p.id='p'+i});
+var cart={},st={cat:'',q:'',sort:'default',av:false,max:0,page:1};
+/* header, hero, footer */
+var lg='<i>'+esc(C.brand.glyph)+'</i>'+esc(C.brand.name);set('logo',lg);set('flogo',lg);set('ftext',esc(C.footer.text));set('tb',esc(C.topbar.text));
+$('#q').placeholder=SH.searchPlaceholder;$('#q').setAttribute('aria-label',SH.searchPlaceholder);set('cbl',esc(OL.cart));
+var H=C.hero;set('h-l',esc(H.label));set('h-t',em(H.title));set('h-x',esc(H.lead));$('#h-b').textContent=H.primary.label;
+set('pm',H.promos.map(function(x){return'<button class="pc2" data-c="'+esc(x.category)+'"><span class="ic" aria-hidden="true">'+esc(x.icon)+'</span><div><b>'+esc(x.title)+'</b><span>'+esc(x.text)+'</span></div></button>'}).join(''));
+var FL=C.footer.labels;set('f-d',esc(CT.email));set('f-a','<b>'+esc(FL.address)+'</b><p>'+esc(CT.address)+'</p>');set('f-c','<b>'+esc(FL.contact)+'</b><p><a href="https://wa.me/'+esc(CT.whatsapp)+'">'+esc(CT.phone)+'</a></p><p>'+esc(FL.hours)+': '+esc(CT.hours)+'</p>');
+/* toko: label statis */
+set('s-t',em(SH.title));set('s-i',esc(SH.intro));set('s-cl',esc(SH.categoryLabel));set('s-pl',esc(SH.priceLabel));set('s-al',esc(SH.availableLabel));set('s-sl',esc(SH.sortLabel));$('#rs').textContent=SH.reset;$('#fb').textContent='☰ '+SH.filterBtn;set('em',esc(SH.empty));$('#mr').textContent=SH.loadMore;set('so',SH.sorts.map(function(s){return'<option value="'+esc(s.key)+'">'+esc(SL.sortPre||'')+esc(s.label)+'</option>'}).join(''));
+/* render */
+function pct(p){return p.oldPrice&&p.oldPrice>p.price?Math.round((1-p.price/p.oldPrice)*100):0}
+function ctl(p){var q=cart[p.id]||0;if(p.stock<=0)return'<button class="btn s" disabled>'+esc(SL.out)+'</button>';return q?'<div class="sp"><button data-a="dec" aria-label="Kurangi">−</button><b>'+q+'</b><button data-a="inc" aria-label="Tambah">+</button></div>':'<button class="btn s" data-a="inc">+ '+esc(SL.add)+'</button>'}
+function card(p,i){var s=pct(p),sk=p.stock<=0?'<span class="sk o">'+esc(SL.out)+'</span>':p.stock<=SH.lowStock?'<span class="sk l">'+esc(SL.low)+' '+p.stock+'</span>':'<span class="sk">'+esc(SL.stock)+' '+p.stock+'</span>';
+return'<article class="pc'+(p.stock<=0?' out':'')+'" data-id="'+esc(p.id)+'" style="--i:'+i+'"><div class="im">'+(p.badge?'<span class="bd">'+esc(p.badge)+'</span>':'')+(s?'<span class="bd s" style="left:auto;right:10px">−'+s+'%</span>':'')+(p.image?'<img src="'+esc(p.image)+'" alt="'+esc(p.name)+'" loading="lazy">':'<span class="e" aria-hidden="true">'+esc(p.icon||C.brand.glyph)+'</span>')+'</div><div class="pb"><small>'+esc(p.category)+'</small><h3>'+esc(p.name)+'</h3><div class="pp">'+rp(p.price)+(s?'<s>'+rp(p.oldPrice)+'</s>':'')+'</div>'+sk+'<div class="ctl">'+ctl(p)+'</div></div></article>'}
+function render(keep){var mx=Math.max.apply(null,P.map(function(p){return p.price}).concat([1])),mn=Math.min.apply(null,P.map(function(p){return p.price}).concat([mx]));
+var rg=$('#rg');rg.min=mn;rg.max=mx;rg.step=1000;if(!st.max||st.max>mx)st.max=mx;rg.value=st.max;set('rv2',rp(st.max));
+var cats=P.map(function(p){return p.category}).filter(function(c,i,a){return a.indexOf(c)==i});
+set('cl','<button data-c="" aria-pressed="'+(!st.cat)+'">'+esc(SH.all)+'<small>'+P.length+'</small></button>'+cats.map(function(c){return'<button data-c="'+esc(c)+'" aria-pressed="'+(st.cat==c)+'">'+esc(c)+'<small>'+P.filter(function(p){return p.category==c}).length+'</small></button>'}).join(''));
+var l=P.filter(function(p){return(!st.cat||p.category==st.cat)&&p.price<=st.max&&(!st.av||p.stock>0)&&(!st.q||(p.name+' '+p.category).toLowerCase().indexOf(st.q)>=0)});
+if(st.sort=='price-asc')l.sort(function(a,b){return a.price-b.price});else if(st.sort=='price-desc')l.sort(function(a,b){return b.price-a.price});else if(st.sort=='name')l.sort(function(a,b){return a.name.localeCompare(b.name)});
+var n=st.page*SH.pageSize,vis=l.slice(0,n);set('gd',vis.map(function(p,i){return card(p,keep?0:i%SH.pageSize)}).join(''));
+set('cn',l.length+' '+esc(SH.countLabel));$('#em').classList.toggle('on',!l.length);$('#mr').hidden=l.length<=n;cu()}
+function cu(){var n=0;Object.keys(cart).forEach(function(i){n+=cart[i]});set('cbc',n)}
+function upc(id){var p=P.filter(function(x){return x.id==id})[0],el=$('.pc[data-id="'+id+'"] .ctl');if(el&&p)el.innerHTML=ctl(p);cu()}
+/* interaksi toko */
+$('#q').addEventListener('input',function(){st.q=this.value.trim().toLowerCase();st.page=1;render()});
+$('#so').addEventListener('change',function(){st.sort=this.value;st.page=1;render()});
+$('#av').addEventListener('change',function(){st.av=this.checked;st.page=1;render()});
+$('#rg').addEventListener('input',function(){st.max=+this.value;st.page=1;render()});
+$('#cl').addEventListener('click',function(e){var b=e.target.closest('button');if(b){st.cat=b.dataset.c;st.page=1;render()}});
+$('#rs').addEventListener('click',function(){st={cat:'',q:'',sort:'default',av:false,max:0,page:1};$('#q').value='';$('#so').value='default';$('#av').checked=false;render()});
+$('#mr').addEventListener('click',function(){st.page++;var k=$$('.pc').length;render(1);$$('.pc').forEach(function(e,i){if(i>=k)e.style.setProperty('--i',i-k)})});
+$('#fb').addEventListener('click',function(){$('#sd').classList.toggle('open')});
+function go(c){st.cat=c;st.page=1;render();$('#toko').scrollIntoView({behavior:'smooth'})}
+$('#h-b').addEventListener('click',function(){go(H.primary.category)});$('#pm').addEventListener('click',function(e){var b=e.target.closest('.pc2');if(b)go(b.dataset.c)});
+var ts=$('#ts'),tt;function toast(m){ts.textContent=m;ts.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){ts.classList.remove('on')},1600)}
+function chg(id,dl){var p=P.filter(function(x){return x.id==id})[0];if(!p)return;var q=Math.max(0,Math.min(p.stock,(cart[id]||0)+dl));if(!q)delete cart[id];else cart[id]=q;if(dl>0&&q)toast(SL.added);upc(id);var b=$('#cbc');b.classList.remove('bump');b.offsetWidth;b.classList.add('bump');if(dr.open)lst()}
+$('#gd').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(b)chg(b.closest('.pc').dataset.id,b.dataset.a=='inc'?1:-1)});
+/* keranjang */
+var dr=$('#dr');
+function sum(){var n=0,t=0;Object.keys(cart).forEach(function(id){var p=P.filter(function(x){return x.id==id})[0];if(p){n+=cart[id];t+=cart[id]*p.price}else delete cart[id]});return[n,t]}
+function lst(){var k=Object.keys(cart),s=sum();set('dr-t',esc(OL.title));set('dl',k.length?k.map(function(id){var p=P.filter(function(x){return x.id==id})[0];return'<li data-id="'+esc(id)+'"><span class="ic">'+esc(p.icon||'•')+'</span><b>'+esc(p.name)+'</b><small>'+rp(p.price)+'</small><div class="sp"><button data-a="dec" aria-label="Kurangi">−</button><b>'+cart[id]+'</b><button data-a="inc" aria-label="Tambah">+</button></div></li>'}).join(''):'<li style="display:block;color:var(--mu)">'+esc(OL.empty)+'</li>');set('tt',rp(s[1]));$('#sd2').disabled=!s[0]}
+set('of','<div class="f"><label for="on">'+esc(OL.name)+'</label><input id="on" required></div><div class="f"><label for="ot">'+esc(OL.type)+'</label><select id="ot">'+O.types.map(function(t,i){return'<option value="'+i+'">'+esc(t.label)+'</option>'}).join('')+'</select></div><div class="f" id="oa" hidden><label for="oad">'+esc(OL.address)+'</label><input id="oad"></div><div class="f"><label for="oc">'+esc(OL.note)+'</label><textarea id="oc"></textarea></div><div class="tt"><span>'+esc(OL.total)+'</span><span id="tt"></span></div><button class="btn" type="submit" id="sd2">'+esc(OL.send)+'</button>');
+$('#ot').addEventListener('change',function(){var a=O.types[this.value].askAddress;$('#oa').hidden=!a;$('#oad').required=a});
+$('#cbn').addEventListener('click',function(){lst();dr.showModal()});$('#dr-x').addEventListener('click',function(){dr.close()});dr.addEventListener('click',function(e){if(e.target==dr)dr.close()});
+$('#dl').addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(b)chg(b.closest('li').dataset.id,b.dataset.a=='inc'?1:-1)});
+$('#of').addEventListener('submit',function(e){e.preventDefault();var ty=O.types[$('#ot').value],s=sum();if(!s[0])return;
+var m=(O.waPrefix?O.waPrefix+' ':'')+O.greeting+'\n\n'+Object.keys(cart).map(function(id){var p=P.filter(function(x){return x.id==id})[0];return'• '+cart[id]+'x '+p.name+' ('+rp(p.price*cart[id])+')'}).join('\n')+'\n\n'+OL.total+': '+rp(s[1])+'\n\n'+OL.name+': '+$('#on').value+'\n'+OL.type+': '+ty.label+(ty.askAddress?'\n'+OL.address+': '+$('#oad').value:'')+($('#oc').value?'\n'+OL.note+': '+$('#oc').value:'');
+window.open('https://wa.me/'+CT.whatsapp+'?text='+encodeURIComponent(m),'_blank')});
+/* panel admin demo */
+var ad=$('#ad'),AF=AL.f,ed=null,unl=false;
+if(AD.enabled){$('#adb').hidden=false;$('#adb').textContent=AL.open}
+function adh(){set('ad-t',esc(AL.title));$('#ad-x').setAttribute('aria-label',AL.close)}
+function adPin(){adh();set('ad-b','<form class="pin" id="pf"><div class="f"><label for="pi">'+esc(AL.pinLabel)+'</label><input id="pi" type="password" inputmode="numeric" autocomplete="off" required></div><button class="btn" type="submit" style="width:100%">'+esc(AL.unlock)+'</button><p id="pe" role="alert"></p></form>');
+$('#pf').addEventListener('submit',function(e){e.preventDefault();if($('#pi').value==AD.pin){unl=true;adList()}else set('pe',esc(AL.pinWrong))})}
+function adList(){adh();set('ad-b','<p style="color:var(--mu);font-size:14px;margin-bottom:16px">'+esc(AL.note)+'</p><div class="ab"><button class="btn s" id="a-n">'+esc(AL.add)+'</button><button class="btn o s" id="a-e">'+esc(AL.export)+'</button><button class="btn o s" id="a-r">'+esc(AL.reset)+'</button></div><div style="overflow:auto"><table class="at"><thead><tr><th></th><th>'+esc(AF.name)+'</th><th class="hm2">'+esc(AF.category)+'</th><th>'+esc(AF.price)+'</th><th>'+esc(AF.stock)+'</th><th></th></tr></thead><tbody>'+P.map(function(p){return'<tr data-id="'+esc(p.id)+'"><td class="ic">'+esc(p.icon||'•')+'</td><td>'+esc(p.name)+'</td><td class="hm2">'+esc(p.category)+'</td><td>'+rp(p.price)+'</td><td>'+p.stock+'</td><td class="ac"><button class="btn o s" data-x="e">'+esc(AL.edit)+'</button><button class="btn o s" data-x="d">'+esc(AL.del)+'</button></td></tr>'}).join('')+'</tbody></table></div>');
+$('#a-n').addEventListener('click',function(){adForm(null)});
+$('#a-e').addEventListener('click',function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(P,null,2)],{type:'application/json'}));a.download='produk.json';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},500)});
+$('#a-r').addEventListener('click',function(){if(confirm(AL.resetAsk)){try{localStorage.removeItem(AD.storageKey)}catch(e){}P=JSON.parse(JSON.stringify(C.products));P.forEach(function(p,i){p.id='p'+i});cart={};render();adList()}});
+$('.at tbody').addEventListener('click',function(e){var b=e.target.closest('[data-x]');if(!b)return;var id=b.closest('tr').dataset.id;if(b.dataset.x=='e')adForm(id);else if(confirm(AL.delAsk)){P=P.filter(function(p){return p.id!=id});delete cart[id];save();render();adList()}})}
+function adForm(id){var p=id?P.filter(function(x){return x.id==id})[0]:{name:'',category:'',price:'',oldPrice:'',stock:0,badge:'',icon:'',image:''};ed=id;
+var fl=function(k,t,w,ex){return'<div class="f'+(w?' fw':'')+'"><label for="af-'+k+'">'+esc(AF[k])+'</label><input id="af-'+k+'" type="'+t+'" value="'+esc(p[k])+'" '+(ex||'')+'></div>'};
+set('ad-b','<form class="af" id="afm">'+fl('name','text',1,'required')+fl('category','text',0,'required list="cats"')+'<datalist id="cats">'+P.map(function(x){return x.category}).filter(function(c,i,a){return a.indexOf(c)==i}).map(function(c){return'<option value="'+esc(c)+'">'}).join('')+'</datalist>'+fl('icon','text',0)+fl('price','number',0,'required min="0"')+fl('oldPrice','number',0,'min="0"')+fl('stock','number',0,'required min="0"')+fl('badge','text',0)+fl('image','url',1)+'<div class="fw ab"><button class="btn" type="submit">'+esc(AL.save)+'</button><button class="btn o" type="button" id="af-c">'+esc(AL.cancel)+'</button></div></form>');
+$('#af-c').addEventListener('click',adList);
+$('#afm').addEventListener('submit',function(e){e.preventDefault();var o=id?p:{id:'u'+Date.now()};['name','category','icon','badge','image'].forEach(function(k){o[k]=$('#af-'+k).value.trim()});['price','stock'].forEach(function(k){o[k]=+$('#af-'+k).value});var of=$('#af-oldPrice').value;if(of)o.oldPrice=+of;else delete o.oldPrice;if(!id)P.push(o);save();st.page=Math.max(st.page,1);render();adList()})}
+$('#adb').addEventListener('click',function(){unl?adList():adPin();ad.showModal()});$('#ad-x').addEventListener('click',function(){ad.close()});ad.addEventListener('click',function(e){if(e.target==ad)ad.close()});
+/* judul per kata, reveal */
+$$('h1,h2').forEach(function(h){var k=0;(function sp(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType==3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;if(/^\s+$/.test(t))f.appendChild(document.createTextNode(t));else{var x=document.createElement('span');x.className='w';x.style.setProperty('--w',k++);x.textContent=t;f.appendChild(x)}});n.replaceChild(f,c)}else if(c.nodeType==1)sp(c)})})(h)});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+$$('.rv').forEach(function(e){io.observe(e)});
+render();
+})();
+</script>
+</body>
+</html>
