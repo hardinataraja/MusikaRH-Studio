@@ -94,6 +94,7 @@ nav{width:min(1240px,100% - 48px);margin:auto;height:68px;display:flex;align-ite
 .pb p{color:var(--mu);font-size:15px}
 .tg{display:flex;gap:8px;flex-wrap:wrap}.tg span{font:12px var(--m);border:1px solid var(--ln);padding:5px 11px;border-radius:99px}
 .tr{font:500 12px var(--m);color:var(--lime);display:flex;align-items:center;gap:8px}.tr::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime)}
+.bd.ok{background:var(--lime);color:var(--ink);border-color:var(--lime)}
 .dis{opacity:.5;cursor:not-allowed;border-style:dashed;margin-top:auto;align-self:flex-start}
 .cbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:4px}
 .cbar>button{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--ln);background:none;color:var(--bone);font-size:20px;cursor:pointer;transition:.25s}.cbar>button:hover{background:var(--lime);color:var(--ink);border-color:var(--lime)}
@@ -162,7 +163,7 @@ footer{padding:70px 0 30px;overflow:hidden}
 <div class="wrap">
 <div class="hd rv">
 <div><p class="kick">Katalog — 10 Template</p><h2>Temukan gaya yang paling <em>mirip</em> bisnis Anda.</h2></div>
-<p class="lead">Pilih kategori usaha, lalu geser untuk melihat tiap arah desain. Demo setiap template sedang disiapkan.</p>
+<p class="lead">Pilih kategori usaha, lalu geser untuk melihat tiap arah desain. Ketuk “Lihat Demo” pada template mana pun untuk mencobanya langsung.</p>
 </div>
 <div class="tabs rv" id="tabs" role="group" aria-label="Filter kategori"></div>
 <div class="cinfo" id="cinfo"></div>
@@ -196,6 +197,8 @@ var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* equalizer + marquee */
 var h='';for(var i=0;i<44;i++)h+='<i style="--d:-'+(Math.random()*2).toFixed(2)+'s;--t:'+(.9+Math.random()*1.3).toFixed(2)+'s"></i>';$('#eq').innerHTML=h;
 var m='';['Company Profile','F&amp;B','Landing Page','Retail &amp; Toko','Tour &amp; Travel'].forEach(function(x){m+='<span>'+x+'</span>'});$('#mq').innerHTML=m+m+m+m;
+/* link demo: ID template -> file demo (kosongkan/hapus bila belum tersedia) */
+var D={'T-01':'templates/atelier.html','T-02':'templates/anchor.html','T-03':'templates/kedai.html','T-04':'templates/tastebook.html','T-05':'templates/quickstart.html','T-06':'templates/launchpad.html','T-07':'templates/etalase.html','T-08':'templates/kios.html','T-09':'templates/wanderline.html','T-10':'templates/nusantara.html'};
 /* data */
 var C={all:['Semua','Katalog Lengkap','10 arah desain dari 5 kategori usaha. Pilih kategori untuk melihat template yang paling relevan.'],
 company:['Company Profile','Company Profile & Jasa','Untuk usaha jasa, konsultan, kontraktor, dan bisnis yang perlu tampil kredibel di depan calon klien.','#181a15','#a3a597'],
@@ -215,7 +218,7 @@ var T=[
 ['retail','T-08','Kios','Produk unggulan besar di depan, cocok untuk toko dengan andalan produk spesifik.',['Produk Unggulan','Stok Real-time','Checkout WA'],'Starter',K(R(70))+K(R(14),R(14),R(14)),1],
 ['tour','T-09','Wanderline','Hero destinasi besar dengan itinerary singkat — cocok untuk paket wisata custom.',['Hero Destinasi','Itinerary','Booking Form'],'Starter',R(44)+R(12,60)+R(22)],
 ['tour','T-10','Nusantara Trip','Grid paket open trip dengan harga per orang — cocok untuk biro dengan banyak jadwal trip.',['Grid Paket','Jadwal Trip','Kuota Slot'],'Business',R(16,40)+L(2)+L(2)]];
-function card(t){var c=C[t[0]];return'<article class="pc" style="--m:'+c[3]+';--c:'+c[4]+'"><div class="pvw"><div class="bar"><span></span><span></span><span></span></div><div class="pbd'+(t[7]?' sp':'')+'">'+t[6]+'</div><span class="tn">'+t[1]+'</span></div><div class="pb"><div class="pt"><h3>'+t[2]+'</h3><span class="bd">Segera</span></div><p>'+t[3]+'</p><div class="tg">'+t[4].map(function(x){return'<span>'+x+'</span>'}).join('')+'</div><div class="tr">Cocok untuk: '+t[5]+'</div><span class="b s dis" aria-disabled="true">Demo Disiapkan</span></div></article>'}
+function card(t){var c=C[t[0]];return'<article class="pc" style="--m:'+c[3]+';--c:'+c[4]+'"><div class="pvw"><div class="bar"><span></span><span></span><span></span></div><div class="pbd'+(t[7]?' sp':'')+'">'+t[6]+'</div><span class="tn">'+t[1]+'</span></div><div class="pb"><div class="pt"><h3>'+t[2]+'</h3>'+(D[t[1]]?'<span class="bd ok">Demo Tersedia</span>':'<span class="bd">Segera</span>')+'</div><p>'+t[3]+'</p><div class="tg">'+t[4].map(function(x){return'<span>'+x+'</span>'}).join('')+'</div><div class="tr">Cocok untuk: '+t[5]+'</div>'+(D[t[1]]?'<a class="b p s" style="margin-top:auto;align-self:flex-start" href="'+D[t[1]]+'">Lihat Demo →</a>':'<span class="b s dis" aria-disabled="true">Demo Disiapkan</span>')+'</div></article>'}
 /* tampil + filter */
 function show(k){var l=T.filter(function(t){return k=='all'||t[0]==k});$('#pg').innerHTML=l.map(card).join('');
 $('#cinfo').innerHTML='<div><h3>'+C[k][k=='all'?1:1]+'</h3><p>'+C[k][2]+'</p></div>';
